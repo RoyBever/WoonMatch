@@ -6,21 +6,21 @@
 <title>WoonMatch prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday and warm, a homeware shop you want to linger in
-   IDEA a deck of illustrated style cards from a woonwinkel, swiped like a dating app, ending on a pinned moodboard
-   PICTURE the large illustrated living-room card on top of the deck; in the result the moodboard collage
-   COLOUR white ground, clay field #f2d8cb, ink #1d1a18, tomato #ff5436 for yes, gold #e9a91e for top
-   TYPE Figtree 800 display + Figtree 400/500 text
+   IDEA a deck of illustrated style cards, swiped like a dating app, ending on a pinned moodboard
+   STYLE "zacht en speels" (v3.1): cream ground, pastel sage, peach and butter, chunky rounded buttons, a tilted card stack
+   COLOUR cream #fff8f2, ink #1f2a24, sage #9bb7a2 for primary buttons, peach #ffb38f for yes, butter #ffe9a8 for top
+   TYPE Bricolage Grotesque 800 display + DM Sans 400/500/700 text
    LAYOUT phone: header, deck and buttons in one screen; laptop: deck centred, results in a 1040px grid that stacks below 720px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151312);--ink:light-dark(#1d1a18,#f4eeea);--mut:light-dark(#6d625b,#b5aaa3);--clay:light-dark(#f2d8cb,#3b2721);--pan:light-dark(#faf5f1,#201b19);--line:light-dark(#eadfd7,#3a322d);--card:light-dark(#ffffff,#25201d);--hot:#ff5436;--gold:#e9a91e;--no:light-dark(#2d2926,#e9e1db)}
+:root{color-scheme:light dark;--bg:light-dark(#fff8f2,#151816);--ink:light-dark(#1f2a24,#f1ece6);--mut:light-dark(#5b6660,#a9b3ad);--clay:light-dark(#ffe6d8,#2b2421);--pan:light-dark(#f8efe6,#1d221f);--line:light-dark(#eee0d2,#343c37);--card:light-dark(#ffffff,#222824);--hot:light-dark(#e2643b,#ff9a72);--gold:#e9a91e;--no:light-dark(#1f2a24,#f1ece6);--sage:#9bb7a2;--sage-d:light-dark(#5f8a69,#9bb7a2);--sage-l:light-dark(#e6eee8,#26302a);--peach:#ffb38f;--peach-l:light-dark(#ffd3bf,#55372b);--butter:light-dark(#ffe9a8,#4d4220);--on-acc:#1f2a24}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,h4{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,6vw,52px)}
 h2{font-size:clamp(26px,4.2vw,40px)}
@@ -181,7 +181,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .rate button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fb{display:grid;gap:10px;max-width:620px}
 .codebox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--clay);padding:16px 18px;border-radius:18px;margin-top:12px}
-.codebox code{font:800 clamp(20px,4vw,26px)/1.2 Figtree,system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere;flex:1 1 12em}
+.codebox code{font:800 clamp(20px,4vw,26px)/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere;flex:1 1 12em}
 .again{padding:10px 0 50px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -311,19 +311,57 @@ a.btn{text-decoration:none}
  .ring{width:112px}
 }
 @media(prefers-reduced-motion:reduce){.card,.toast,.prog i{transition:none}}
+/* v3.1 stijl: zacht en speels */
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em}
+.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:21px;gap:9px}
+.logo .lm{width:32px;height:32px;border-radius:11px;background:var(--sage);display:grid;place-items:center;flex:none}
+.logo .lm svg{width:18px;height:18px}
+.tag{color:var(--ink);background:var(--butter);border:0;padding:4px 12px;font-weight:500}
+.btn{border-radius:18px}
+.btn.hot{background:var(--sage);color:var(--on-acc)}
+.btn.ghost{border:2px solid var(--ink)}
+.hero{background:var(--sage-l);border-radius:0 0 32px 32px}
+.hl{background:var(--peach-l);border-radius:14px;padding:0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fan .fc{border-radius:24px;border-width:8px;box-shadow:0 12px 24px -16px rgba(31,42,36,.55)}
+.mode{border-radius:22px;border-width:2px}
+.mode .mi{background:var(--sage-l)}
+.setup,.tip,.invite,.codebox,.mb-card,.pal,.prod,.dp,.cta,.mb-list,.jn{border-radius:22px}
+.mb{border-radius:28px}
+.f input,.invite input,textarea{border-radius:14px}
+.deck{height:calc(var(--dw)*1.25 + 76px)}
+.deck::before,.deck::after{content:"";position:absolute;inset:10px 16px 0;border-radius:28px;z-index:0}
+.deck::before{background:var(--sage);transform:rotate(-5deg)}
+.deck::after{background:var(--peach-l);transform:rotate(4deg)}
+.deck .card{z-index:1}
+.card{border-radius:28px;padding:10px;border:0;box-shadow:0 14px 26px -18px rgba(31,42,36,.6)}
+.card .art{border-radius:20px;overflow:hidden}
+.card.inter{padding:28px}
+.card.blank{background:var(--card)}
+.cap{border-top:0;padding:8px 8px 0}
+.cb{width:60px;height:60px;border:0}
+.cb.undo{width:46px;height:46px;background:var(--pan)}
+.cb.no{background:var(--sage-l);color:var(--ink)}
+.cb.sup{background:var(--butter);color:var(--ink)}
+.cb.yes{background:var(--peach);color:var(--on-acc)}
+.prog i{background:var(--sage-d)}
+.fav{border-color:var(--peach)}
+.cta{background:var(--sage-l);border:0}
+.cta.done{background:var(--pan)}
+.dp.win{border-color:var(--sage-d);box-shadow:0 0 0 2px var(--sage-d)}
+.codebox code{font-family:"Bricolage Grotesque",system-ui,sans-serif}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
- <button class="logo" id="home" aria-label="WoonMatch, naar start"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="16" height="21" rx="4" fill="#f2d8cb" stroke="#1d1a18" stroke-width="1.2" transform="rotate(-10 11 17)"/><rect x="12" y="5" width="16" height="21" rx="4" fill="#ff5436" transform="rotate(8 20 15)"/><path d="M20 12.3c-1.2-1.5-3.6-.7-3.4 1.3.2 1.8 3.4 3.6 3.4 3.6s3.2-1.8 3.4-3.6c.2-2-2.2-2.8-3.4-1.3z" fill="#fff"/></svg>WoonMatch</button>
+ <button class="logo" id="home" aria-label="WoonMatch, naar start"><span class="lm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#1f2a24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></span>woonmatch</button>
  <span class="tag">Prototype v3</span>
 </header>
 <main>
 <section id="v-start" class="view">
  <div class="hero">
   <div class="wrap">
-   <h1>Ontdek samen jullie woonstijl</h1>
+   <h1>Ontdek <span class="hl">samen</span> jullie woonstijl</h1>
    <p class="lead">Swipe door woonkamers en materialen. Daarna krijgen jullie allebei een eigen moodboard, één van jullie samen en een stijlpaspoort met echte producten.</p>
    <div class="fan" id="fan" aria-hidden="true"></div>
   </div>

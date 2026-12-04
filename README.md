@@ -20,6 +20,7 @@ De producten staan in `PRODUCTS` in het script: per stijl een bank, een lamp en 
 Zet foto's in de map `img` met de naam van de kaart, bijvoorbeeld `jpa.jpg`. De app vindt ze zelf en zet er "Sfeerbeeld gemaakt met AI" bij. De prompts en instructies staan in [PROMPTS.md](PROMPTS.md).
 
 ## Versies
+- **3.1**: nieuwe opmaak "zacht en speels": crèmekleurige achtergrond, zachte pasteltinten (salie, perzik, boter), ronde knoppen, een kaartenstapel en de letters Bricolage Grotesque en DM Sans. Ook beter leesbare knoppen en een donkere modus in dezelfde stijl.
 - **3.0**: stijlpaspoort om te printen, op te slaan als PDF of te delen; slimme kaartvolgorde met eerder stoppen als je smaak duidelijk is; kenmerken per kaart (licht, warm, rond, rustig, natuurlijk); bespreekronde met mengvormen van jullie stijlen; vetojoker; moodboard zelf aanpassen; duel tussen producten; echte producten bij webshops zonder gesponsord label; plek voor AI-sfeerbeelden. Codes hebben nu versie 3; oude codes werken nog.
 - **2.1**: de app staat online via GitHub Pages; de uitnodigingslink verwijst naar dat adres, zodat testers geen Claude-account nodig hebben.
 - **2.0**: korte intake (ruimte, budget, wat blijft staan), uitnodigingslink, uitslag met gedeelde favorieten, "Hier beginnen jullie mee", producten afgestemd op budget, anonieme meting, uitslag bewaard na herladen.
