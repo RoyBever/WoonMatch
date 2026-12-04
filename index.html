@@ -174,7 +174,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .prod b{font-size:15px;line-height:1.3}
 .prod .pr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 .prod .pr span{font-weight:700;white-space:nowrap}
-.prod button{min-height:44px;padding:0 14px;font-size:14px;flex:1 1 100%}
+.prod .btn{min-height:44px;padding:0 14px;font-size:14px;flex:1 1 100%;text-align:center}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .rate{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .rate button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:700}
@@ -217,6 +217,85 @@ a.btn{text-decoration:none}
 .sec.first{border:0}
 .mb-empty{display:block}
 .again .note{margin-top:6px}
+/* v3 */
+.card.blank{background:var(--clay)}
+.card.static{cursor:default;touch-action:auto}
+.row.cen{justify-content:center}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ai{position:absolute;left:8px;bottom:8px;z-index:2;font-size:13px;font-weight:600;line-height:1.3;background:rgba(255,255,255,.9);color:#1d1a18;border-radius:6px;padding:2px 8px}
+.th .ai,.mini .ai,.pp-th .ai,.fan .ai{font-size:0;padding:1px 6px;left:5px;bottom:5px}
+.th .ai::before,.mini .ai::before,.pp-th .ai::before,.fan .ai::before{content:'AI';font-size:11px}
+.talk{--dw:max(230px,min(92vw,380px,calc((100svh - 470px)*.8)))}
+.talk .sw-head span{color:var(--mut)}
+.tq{margin:14px 0 10px;text-align:center;font-weight:600;width:var(--dw)}
+.tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:var(--dw)}
+.tb .btn{padding:0 10px}
+.vetos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:600}
+.vetos>span{flex-basis:100%;text-align:center}
+.vt{min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;font-size:14px}
+.vt:hover{border-color:var(--ink)}
+.vt b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13px;margin-left:4px}
+.vt:disabled{opacity:.4;cursor:default}
+.talk .hint{margin-top:8px}
+.tnav{justify-content:center;gap:24px;margin-top:4px}
+.link:disabled{opacity:.4;cursor:default}
+.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;background:var(--pan);border:2px solid var(--hot);border-radius:20px;padding:18px 20px;margin-bottom:22px}
+.cta div{flex:1 1 22em;display:grid;gap:6px}
+.cta.done{border:1px solid var(--line)}
+.pass-cta{margin-top:16px}
+.bx{position:absolute;top:5px;right:5px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#1d1a18;font-weight:800;font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.vetoed .tart{opacity:.55}
+.vetoed .tart::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--hot) calc(50% - 2px),var(--hot) calc(50% + 2px),transparent calc(50% + 2px))}
+.axes{display:grid;gap:14px;max-width:660px}
+.ax{display:grid;grid-template-columns:7.6em minmax(0,1fr) 7.6em;align-items:center;gap:12px;font-size:14px}
+.ax span:last-child{text-align:right}
+.axt{position:relative;height:10px;border-radius:99px;background:var(--pan);border:1px solid var(--line)}
+.axt i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--card);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.duel{margin-bottom:22px}
+#duel>p,.sec>p+.grp{margin-bottom:14px}
+.duel h4{margin-bottom:8px}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;max-width:720px}
+.vs{align-self:center;font-weight:800;color:var(--mut);font-size:14px}
+.dp{border:1.5px solid var(--line);border-radius:18px;padding:12px;background:var(--card);display:grid;gap:6px;align-content:start}
+.dp.win{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+.dp small{color:var(--mut);font-size:13px}
+.dp b{font-size:15px;line-height:1.3}
+.dv{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.dvb{min-height:44px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;flex:1 1 auto}
+.dvb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dres{font-size:14px;color:var(--mut);margin-top:8px}
+.pass{padding-top:20px;padding-bottom:50px;display:grid;gap:16px}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,36px);display:grid;gap:24px}
+.pp-h{display:grid;gap:8px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px}
+.pp section{display:grid;gap:10px;align-content:start}
+.pp ul{margin:0;padding-left:20px}
+.pp-pal{padding:0;background:none}
+.pc small{display:block;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.pp-th{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.pp .ax{grid-template-columns:6.8em minmax(0,1fr) 6.8em;font-size:13px}
+.pp .tart svg{position:absolute;inset:0;width:100%;height:100%}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff}
+ .top,.noprint,.toast,#v-start,#v-intake,#v-swipe,#v-hand,#v-res,#v-talk{display:none!important}
+ .pass{padding:0;max-width:none}
+ .pp{border:0;padding:0;border-radius:0;gap:18px}
+ .pp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pp-th{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .pp section{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{margin:14mm}
+}
+@media(max-width:720px){
+ .pp-grid{grid-template-columns:minmax(0,1fr)}
+ .pp-th{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .ax{grid-template-columns:6.4em minmax(0,1fr) 6.4em;gap:8px;font-size:13px}
+ .dg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .vs{display:none}
+}
 @media(max-width:720px){
  .mb{grid-template-columns:minmax(0,1fr)}
  .mb-l,.mb-r{display:contents}
@@ -238,14 +317,14 @@ a.btn{text-decoration:none}
 <div class="app">
 <header class="top">
  <button class="logo" id="home" aria-label="WoonMatch, naar start"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="16" height="21" rx="4" fill="#f2d8cb" stroke="#1d1a18" stroke-width="1.2" transform="rotate(-10 11 17)"/><rect x="12" y="5" width="16" height="21" rx="4" fill="#ff5436" transform="rotate(8 20 15)"/><path d="M20 12.3c-1.2-1.5-3.6-.7-3.4 1.3.2 1.8 3.4 3.6 3.4 3.6s3.2-1.8 3.4-3.6c.2-2-2.2-2.8-3.4-1.3z" fill="#fff"/></svg>WoonMatch</button>
- <span class="tag">Prototype</span>
+ <span class="tag">Prototype v3</span>
 </header>
 <main>
 <section id="v-start" class="view">
  <div class="hero">
   <div class="wrap">
    <h1>Ontdek samen jullie woonstijl</h1>
-   <p class="lead">Swipe door 24 woonkamers en materialen. Daarna krijgen jullie allebei een eigen moodboard, en één van jullie samen.</p>
+   <p class="lead">Swipe door woonkamers en materialen. Daarna krijgen jullie allebei een eigen moodboard, één van jullie samen en een stijlpaspoort met echte producten.</p>
    <div class="fan" id="fan" aria-hidden="true"></div>
   </div>
  </div>
@@ -260,7 +339,7 @@ a.btn{text-decoration:none}
    <p class="jn" id="joinNote" hidden></p>
    <div class="f" id="fA"><label for="nA">Jouw naam</label><input id="nA" maxlength="14" autocomplete="given-name"></div>
    <div class="f" id="fB"><label for="nB">Naam van je partner</label><input id="nB" maxlength="14" autocomplete="off"></div>
-   <div class="f" id="fC"><label for="code">Code van je partner</label><input id="code" maxlength="40" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld Sanne-1-2K9ZQ7T4"></div>
+   <div class="f" id="fC"><label for="code">Code van je partner</label><input id="code" maxlength="40" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld Sanne-3-1F4KQ8ZB2M7A"></div>
    <p class="err" id="err" role="alert"></p>
    <div class="row"><button type="button" class="btn ghost" id="back">Terug</button><button class="btn hot" type="submit">Start met swipen</button></div>
   </form>
@@ -301,6 +380,8 @@ a.btn{text-decoration:none}
 </section>
 
 <section id="v-res" class="view" hidden></section>
+<section id="v-talk" class="view" hidden></section>
+<section id="v-pass" class="view" hidden></section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -312,7 +393,7 @@ a.btn{text-decoration:none}
 const APP_URL='https://roybever.github.io/WoonMatch/';
 // Google-formulier voor feedback. Laat url leeg om alleen "Kopieer uitslag" te tonen.
 // url: de formulierlink (eindigt op /viewform). velden: per gegeven het entry-nummer uit de vooraf-ingevulde link, bijvoorbeeld 'entry.123456789'.
-const FEEDBACK={url:'',velden:{cijfer:'',opmerking:'',duur1:'',duur2:'',ongedaan1:'',ongedaan2:'',keuzes1:'',keuzes2:'',klaar:'',kliks:'',tabs:'',ruimte:'',budget:'',blijft:'',favorieten:'',stijl:'',match:'',modus:''}};
+const FEEDBACK={url:'',velden:{cijfer:'',opmerking:'',duur1:'',duur2:'',ongedaan1:'',ongedaan2:'',keuzes1:'',keuzes2:'',getoond1:'',getoond2:'',klaar:'',kliks:'',productkliks:'',tabs:'',ruimte:'',budget:'',blijft:'',favorieten:'',stijl:'',match:'',modus:'',bespreek:'',veto:'',compromis:'',duel:'',paspoort:''}};
 const W=360,H=450,FL=318;
 let UID=0;
 const $=s=>document.querySelector(s);
@@ -606,7 +687,8 @@ function drawDetail(d,u){
  return wrap(s);
 }
 const sceneP=c=>Object.assign({},STY[c.st].A,c.v==='B'?STY[c.st].B:{},{layout:c.v});
-const art=ci=>{const c=CARDS[ci],u='u'+(++UID);return c.kind==='s'?drawScene(sceneP(c),u):drawDetail(c,u);};
+// Tekent een kaart: index, id of kaartobject. Staat er een AI-foto in img/, dan komt die over de tekening heen.
+const art=x=>{const c=cd(x),u='u'+(++UID);let s=c.kind==='s'?drawScene(sceneP(c),u):c.kind==='c'?drawScene(c.p,u):drawDetail(c,u);if(FOTO.has(c.id))s+=`<img class="foto" src="img/${encodeURIComponent(FOTO.get(c.id))}" alt="" onerror="this.nextElementSibling.remove();this.remove()"><span class="ai">Sfeerbeeld gemaakt met AI</span>`;return s;};
 const matSvg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${matG(k,0,0,100,100,'m'+(++UID))}</svg>`;
 function prodIcon(t,c){
  const d=sh(c,-.18);let s='';
@@ -626,34 +708,104 @@ function prodIcon(t,c){
  return `<svg viewBox="0 0 120 70" aria-hidden="true">${s}</svg>`;
 }
 
-/* ---------- extra producten ---------- */
-const EXTRA={
- jp:[['cushion','#7d8471','Linnen kussenhoes, salie','Textiel','€'],['lamp','#e8e1d5','Tafellamp met papieren kap','Verlichting','€']],
- sc:[['cushion','#8fa9bf','Wollen plaid, duifblauw','Textiel','€'],['vase','#e9e7e1','Witte keramische vaas','Accessoire','€']],
- in:[['cushion','#55555a','Kussen in grijs linnen','Textiel','€'],['vase','#2b2b2d','Zwarte metalen kandelaar','Accessoire','€']],
- or:[['cushion','#c9a27a','Bouclé kussen, karamel','Textiel','€'],['vase','#c7b49a','Vaas van travertin','Accessoire','€']],
- bo:[['cushion','#d8a23a','Kussen met print, mosterd','Textiel','€'],['plant','#c7663f','Monstera in terracotta pot','Plant','€']],
- mc:[['cushion','#d39b2b','Velvet kussen, oker','Textiel','€'],['lamp','#c9a24b','Tafellamp met messing voet','Verlichting','€']],
- la:[['cushion','#7b7f5c','Linnen plaid, olijfgroen','Textiel','€'],['vase','#b8946a','Stenen kruik','Accessoire','€']],
- kl:[['cushion','#d7a08a','Fluwelen kussen, oudroze','Textiel','€'],['vase','#2f4a3c','Glazen vaas, flessengroen','Accessoire','€']]
+/* ---------- kenmerken per kaart ---------- */
+// Vijf assen, 1 = linkerpool (licht, warm, rond, rustig, natuurlijk), 0 = rechterpool.
+const AX=[['licht','Licht','Donker'],['warm','Warm','Koel'],['rond','Rond en zacht','Strak'],['rustig','Rustig','Uitgesproken'],['natuur','Natuurlijk','Glad en bewerkt']];
+const ATTR={jp:[[.75,.6,.35,.95,.9],[.65,.5,.4,.9,.9]],sc:[[.95,.45,.4,.75,.7],[.85,.4,.45,.7,.65]],in:[[.25,.5,.2,.45,.3],[.3,.35,.25,.55,.25]],or:[[.8,.85,.95,.85,.8],[.75,.85,.9,.8,.85]],bo:[[.65,.9,.6,.2,.85],[.55,.95,.55,.25,.85]],mc:[[.5,.8,.55,.5,.6],[.3,.6,.6,.4,.55]],la:[[.7,.65,.3,.7,.85],[.65,.55,.3,.75,.85]],kl:[[.55,.55,.5,.65,.3],[.2,.45,.5,.6,.3]]};
+const DATTR={d1:[.9,.6,.4,.95,.95],d2:[.25,.5,.15,.5,.3],d3:[.85,.8,.85,.85,.75],d4:[.65,.95,.6,.25,.95],d5:[.35,.75,.5,.5,.55],d6:[.5,.5,.5,.55,.25],d7:[.95,.3,.45,.8,.6],d8:[.6,.6,.3,.75,.9]};
+const toA=v=>Object.fromEntries(AX.map(([k],i)=>[k,v[i]]));
+CARDS.forEach(c=>c.a=toA(c.kind==='s'?ATTR[c.st][c.v==='A'?0:1]:DATTR[c.id]));
+
+/* ---------- mengkaarten (compromis) ---------- */
+// id 'x'+basisstijl+accentstijl+variant, bijvoorbeeld 'xjpin0'. Ze worden uit de id opgebouwd en tellen niet mee in de code.
+const MIXK=['lamp','lampC','plant','pot','art','artC','artFrame','rug','rugC','acc','accC','cush'];
+const MIXC={};
+function cardById(id){
+ const i=CARDS.findIndex(c=>c.id===id);if(i>=0)return CARDS[i];
+ if(MIXC[id])return MIXC[id];
+ const m=/^x([a-z]{2})([a-z]{2})([0-3])$/.exec(id||'');if(!m||!STY[m[1]]||!STY[m[2]]||m[1]===m[2])return null;
+ const n=+m[3],base=n%2?m[2]:m[1],acc=n%2?m[1]:m[2],lay=n<2?'A':'B';
+ const full=k=>lay==='A'?Object.assign({},STY[k].A):Object.assign({},STY[k].A,STY[k].B);
+ const p=Object.assign(full(base),{layout:lay}),ap=full(acc);
+ MIXK.forEach(k=>{if(ap[k]!==undefined)p[k]=ap[k];});
+ if(lay==='B'){p.chair=ap.chair||ap.sofa;p.chairC=ap.chairC||ap.sofaC;}
+ const aa=CARDS.find(c=>c.id===base+'a').a,ab=CARDS.find(c=>c.id===acc+'a').a;
+ return MIXC[id]={id,kind:'c',st:base,acc,p,w:{[base]:.6,[acc]:.4},a:Object.fromEntries(AX.map(([k])=>[k,.6*aa[k]+.4*ab[k]])),title:`${STY[base].name} met ${STY[acc].name}`};
+}
+const cd=x=>typeof x==='number'?CARDS[x]:typeof x==='string'?cardById(x):x;
+
+/* ---------- AI-foto's ---------- */
+// Zet een foto in de map img met de naam van de kaart (bijvoorbeeld img/jpa.jpg). De app vindt hem zelf.
+const FOTO=new Map(); // kaart-id -> bestandsnaam in img/
+function probeFotos(){
+ if(window.claude||!/^https?:$/.test(location.protocol))return;
+ const ids=new Set(CARDS.map(c=>c.id)),refresh=()=>{clearTimeout(probeFotos.t);probeFotos.t=setTimeout(()=>{if(S&&S.view==='start')fan($('#fan'),['jpa','boa','ina']);},120);};
+ const gh=/\.github\.io$/.test(location.hostname),repo=location.pathname.split('/')[1];
+ if(gh&&repo){
+  // Op GitHub Pages: één vraag aan GitHub welke foto's er in de map img staan.
+  fetch(`https://api.github.com/repos/${location.hostname.split('.')[0]}/${repo}/contents/img`).then(r=>r.ok?r.json():[]).then(list=>{(Array.isArray(list)?list:[]).forEach(f=>{const m=/^([a-z0-9]+)\.(jpe?g|png|webp)$/i.exec(f&&f.name||''),id=m&&m[1].toLowerCase();if(id&&ids.has(id)&&!FOTO.has(id))FOTO.set(id,f.name);});if(FOTO.size)refresh();}).catch(()=>{});
+  return;
+ }
+ CARDS.forEach(c=>{const im=new Image();im.onload=()=>{FOTO.set(c.id,c.id+'.jpg');refresh();};im.src='img/'+c.id+'.jpg';});
+}
+
+/* ---------- echte producten ---------- */
+// Gewone links naar webshops (december 2026). Geen affiliate-links en geen betaalde plaatsing.
+// Per product: naam, winkel, link, prijsindicatie (leeg als onbekend), prijsklasse 1-3, icoon, kleur.
+const CAT={bank:'Bank',licht:'Verlichting',kleed:'Vloerkleed'},CATS=['bank','licht','kleed'];
+const PRODUCTS={
+ jp:{bank:['Eskar 3-zitsbank','Sklum','https://www.sklum.com/nl/kopen-driezitsbank/59401-eskar-3-zitsbank.html','',2,'sofa','#d8cdbb'],
+  licht:['Papieren hanglamp Palmetto (Beliani)','Praxis','https://www.praxis.nl/verlichting/binnenverlichting/hanglampen/rotan-hanglampen/beliani-hanglamp-palmetto-beige-48x48x180-cm/10517332','',1,'pend','#f6f1e7'],
+  kleed:['Vloerkleed Lana, wol crème, 160x230 cm','Hornbach','https://www.hornbach.nl/p/vloerkleed-lana-wol-creme-160x230cm/12112984/','',2,'rug','#e3d9c8']},
+ sc:{bank:['ANGERSBY 3-zitsbank, lichtgrijs','IKEA','https://www.ikea.com/nl/nl/p/angersby-3-zitsbank-knisa-lichtgrijs-90499066','€349',1,'sofa','#c9ccce'],
+  licht:['Vloerlamp Mels, hout met linnen kap (Qazqa)','Praxis','https://www.praxis.nl/verlichting/binnenverlichting/staande-lampen/qazqa-vloerlamp-hout-met-ovale-linnen-kap-wit-50cm-mels/10649450','',1,'lamp','#efe9df'],
+  kleed:['ELSYSTEM vloerkleed, zwart-wit streep','IKEA','https://www.ikea.com/nl/nl/p/elsystem-vloerkleed-laagpolig-zwart-wit-streep-10597320','',1,'rug','#2f3a40']},
+ in:{bank:['Rodeo Classic 2,5-zitsbank, cognac leer (BePureHome)','Gigameubel','https://www.gigameubel.nl/rodeo-classic-bank-2-5-zits-cognac','',3,'sofa','#a8622f'],
+  licht:['Hanglamp Newtown, zwart (EGLO)','GAMMA','https://www.gamma.nl/assortiment/eglo-hanglamp-newtown-zwart-16-cm/p/B563359','€44,99',1,'pend','#2b2b2d'],
+  kleed:['Vloerkleed Ezine, rood vintage, 160x230 cm','GAMMA','https://www.gamma.nl/assortiment/vloerkleed-ezine-rood-160-x-230-cm/p/B386332','€79,99',1,'rug','#8a3b2c']},
+ or:{bank:['Rodeo 3-zitsbank, bouclé naturel','WOOOD','https://woood.nl/en/products/rodeo-bank-3-zits-boucle-naturel','€999',2,'sofa','#efe7dc'],
+  licht:['Vloerlamp met rijstpapieren kap, 170 cm (vidaXL)','bol','https://www.bol.com/nl/nl/p/vidaxl-vloerlamp-170-cm-met-papieren-lampenkap/9200000022193435/','€53,99',1,'lamp','#f8f3ea'],
+  kleed:['Rond vloerkleed Jaipur, jute met crème rand, ø 200 cm','Hornbach','https://www.hornbach.nl/p/vloerkleed-jaipur-klassiek-met-creme-rand-o-200-cm/12423939/','',2,'rug','#e9dcc9']},
+ bo:{bank:['Hoekslaapbank in terracotta structuurstof','Vente-unique','https://www.vente-unique.nl/p/hoekslaapbank-links-van-terracotta-textuurstof-kapua-1','',2,'sofa','#c7663f'],
+  licht:['Rotan hanglamp Diagonaal, ø 50 cm (Chericoni)','Hornbach','https://www.hornbach.nl/p/chericoni-hanglamp-diagonaal-o-50-cm-rotan/10607172/','€81,95',1,'pend','#c49a63'],
+  kleed:['Platgeweven katoenen kleed Kanta, met franjes','La Redoute','https://www.laredoute.nl/ppdp/prod-350273436.aspx','',2,'rug','#c7663f']},
+ mc:{bank:['Hackman 3-zitsbank, velours cognac (Dutchbone)','Gigameubel','https://www.gigameubel.nl/dutchbone-bank-hackman-3-zits-velours-cognac','',3,'sofa','#b8782f'],
+  licht:['Booglamp Arc, messing met helder glas (Qazqa)','Praxis','https://www.praxis.nl/verlichting/binnenverlichting/staande-lampen/qazqa-moderne-booglamp-messing-met-helder-glas-arc/10167839','',2,'arc','#c9a24b'],
+  kleed:['Vloerkleed Venus, geometrisch turquoise, 120x170 cm (Kayoom)','Hornbach','https://www.hornbach.nl/p/kayoom-vloerkleed-venus-410-turquoise-120x170-cm/6296443/','',1,'rug','#2f6466']},
+ la:{bank:['Anarela 3-zitsbank, beige linnen (Kave Home)','Gigameubel','https://www.gigameubel.nl/kave-home-3-zitsbank-anarela-beige-linnen-280cm','',3,'sofa','#ece6da'],
+  licht:['Vloerlamp Puros, zwarte driepoot (Qazqa)','Praxis','https://www.praxis.nl/verlichting/binnenverlichting/staande-lampen/qazqa-vloerlamp-zwart-tripod-met-bruin-en-beige-gestreepte-kap-50cm-puros/10649440','',1,'lamp','#c9bca6'],
+  kleed:['Vloerkleed Belluno, beige, 160x230 cm','GAMMA','https://www.gamma.nl/assortiment/vloerkleed-belluno-beige-160-x-230-cm/p/B386326','€89',1,'rug','#cdb488']},
+ kl:{bank:['Como 3-zitsbank, velvet jade (Rivièra Maison)','Gigameubel','https://www.gigameubel.nl/riviera-maison-bank-como-3-zits-velvet-soft-jade','',3,'sofa','#3f6b5a'],
+  licht:['Vloerlamp Esfera, messing met glazen bollen','GAMMA','https://www.gamma.nl/assortiment/gamma-vloerlamp-esfera-messing-glas-150x37-cm/p/B305039','',1,'lamp','#b8954a'],
+  kleed:['Vloerkleed Vintage, beige oosters, 160x230 cm','Hornbach','https://www.hornbach.nl/p/vloerkleed-vintage-b-beige-160x230-cm/12423893/','',1,'rug','#c9a98a']}
 };
-KEYS.forEach(k=>STY[k].prod.push(...EXTRA[k]));
-STY.or.prod[3][4]='€';STY.mc.prod[3][4]='€';
+Object.entries(PRODUCTS).forEach(([k,o])=>CATS.forEach(c=>{const[naam,winkel,url,prijs,kl,t,col]=o[c];o[c]={id:k+'-'+c,st:k,cat:c,naam,winkel,url,prijs,k:kl,t,c:col};}));
 
 /* ---------- scores ---------- */
 const val=v=>v===2?2:v===1?1:-.5;
-function prof(r){const sc={};KEYS.forEach(k=>sc[k]=0);CARDS.forEach((c,i)=>{if(r[i]==null)return;for(const k in c.w)sc[k]+=c.w[k]*val(r[i]);});let t=0;KEYS.forEach(k=>{sc[k]=Math.max(0,sc[k]);t+=sc[k];});const p={};KEYS.forEach(k=>p[k]=t?sc[k]/t:0);return p;}
+function normP(sc){let t=0;KEYS.forEach(k=>{sc[k]=Math.max(0,sc[k]);t+=sc[k];});const p={};KEYS.forEach(k=>p[k]=t?sc[k]/t:0);return p;}
+function prof(r){const sc={};KEYS.forEach(k=>sc[k]=0);CARDS.forEach((c,i)=>{if(r[i]==null)return;for(const k in c.w)sc[k]+=c.w[k]*val(r[i]);});return normP(sc);}
 const tops=p=>KEYS.slice().sort((a,b)=>p[b]-p[a]);
 const pct=v=>Math.round(v*100);
 const flat=p=>{const t=tops(p);return p[t[0]]>0&&p[t[0]]-p[t[t.length-1]]<.05;};
 const listNL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' en '+a[a.length-1];
 function title(p){const[a,b]=tops(p);if(!p[a])return'Nog geen duidelijke stijl';if(flat(p))return'Een brede smaak';return p[b]>=p[a]*.6?`${STY[a].name} met een vleug ${STY[b].name}`:STY[a].name;}
 function shared(pa,pb){const c={};let t=0;KEYS.forEach(k=>{c[k]=Math.sqrt(pa[k]*pb[k]);t+=c[k];});if(t<.05){KEYS.forEach(k=>c[k]=(pa[k]+pb[k])/2);t=KEYS.reduce((s,k)=>s+c[k],0);}KEYS.forEach(k=>c[k]=t?c[k]/t:0);return c;}
-function match(ra,rb,pa,pb){let ag=0;for(let i=0;i<N;i++)if((ra[i]>=1)===(rb[i]>=1))ag++;const ov=KEYS.reduce((s,k)=>s+Math.min(pa[k],pb[k]),0);return{score:Math.round(100*(.5*ag/N+.5*ov)),ag};}
+// Alleen kaarten die allebei gezien hebben tellen mee voor de match.
+function match(ra,rb,pa,pb){let ag=0,n=0;for(let i=0;i<N;i++){if(ra[i]==null||rb[i]==null)continue;n++;if((ra[i]>=1)===(rb[i]>=1))ag++;}const ov=KEYS.reduce((s,k)=>s+Math.min(pa[k],pb[k]),0);return{score:Math.round(100*(.5*(n?ag/n:0)+.5*ov)),ag,n};}
 const meet=(pa,pb)=>KEYS.filter(k=>pa[k]>=.1&&pb[k]>=.1).sort((a,b)=>(pa[b]+pb[b])-(pa[a]+pb[a]));
 const mLabel=s=>s>=70?'Jullie smaak ligt dicht bij elkaar':s>=45?'Jullie delen een duidelijke basis':'Jullie hebben elk een eigen smaak, en dat geeft een rijke mix';
 function liked(r){const sup=[],lik=[];ORDER.forEach(i=>{if(r[i]===2)sup.push(i);else if(r[i]===1)lik.push(i);});const all=sup.concat(lik);return all.filter(i=>CARDS[i].kind==='s').concat(all.filter(i=>CARDS[i].kind==='d'));}
-function groups(ra,rb){const both=[],one=[],no=[];ORDER.forEach(i=>{const a=ra[i]>=1,b=rb[i]>=1;if(a&&b)both.push(i);else if(a||b)one.push(i);else no.push(i);});const sk=i=>(CARDS[i].kind==='s'?10:0)+(ra[i]||0)+(rb[i]||0);both.sort((x,y)=>sk(y)-sk(x));const sf=(x,y)=>(CARDS[y].kind==='s')-(CARDS[x].kind==='s');one.sort(sf);no.sort(sf);return{both,one,no};}
+function groups(ra,rb){const both=[],one=[],no=[];ORDER.forEach(i=>{const a=ra[i]>=1,b=rb[i]>=1;if(a&&b)both.push(i);else if(a||b)one.push(i);else if(ra[i]!=null||rb[i]!=null)no.push(i);});const sk=i=>(CARDS[i].kind==='s'?10:0)+(ra[i]||0)+(rb[i]||0);both.sort((x,y)=>sk(y)-sk(x));const sf=(x,y)=>(CARDS[y].kind==='s')-(CARDS[x].kind==='s');one.sort(sf);no.sort(sf);return{both,one,no};}
+// Kenmerken: gewogen gemiddelde van wat mooi is, afgezet tegen alle kaarten die je zag.
+function attrPref(r){let W=0,B=0;const s={},b={};AX.forEach(([k])=>{s[k]=0;b[k]=0;});CARDS.forEach((c,i)=>{if(r[i]==null)return;B++;AX.forEach(([k])=>b[k]+=c.a[k]);const w=r[i]===2?2:r[i]===1?1:0;if(!w)return;W+=w;AX.forEach(([k])=>s[k]+=w*c.a[k]);});if(!W)return null;const o={};AX.forEach(([k])=>o[k]=Math.max(0,Math.min(1,.5+(s[k]/W-b[k]/B)*2.2)));return o;}
+const avgA=(a,b)=>a&&b?Object.fromEntries(AX.map(([k])=>[k,(a[k]+b[k])/2])):a||b;
+const axWord=(v,l,r)=>v>=.62?l.toLowerCase():v<=.38?r.toLowerCase():'midden';
+function axSummary(v){if(!v)return'Nog te weinig keuzes.';const w=AX.map(([k,l,r])=>v[k]>=.62?l.toLowerCase():v[k]<=.38?r.toLowerCase():null).filter(Boolean);return w.length?listNL(w)[0].toUpperCase()+listNL(w).slice(1):'Overal ongeveer in het midden';}
+function axes(rows){
+ const ok=rows.filter(x=>x.v);if(!ok.length)return'<p class="empty">Nog te weinig keuzes om kenmerken te bepalen.</p>';
+ return`${ok.length>1?`<div class="legend">${ok.map(x=>`<span><i class="${x.cls}"></i>${esc(x.label)}</span>`).join('')}</div>`:''}<div class="axes">${AX.map(([k,l,r])=>`<div class="ax"><span>${l}</span><div class="axt" role="img" aria-label="${l} tegenover ${r}: ${ok.map(x=>`${ok.length>1?esc(x.label)+' ':''}${axWord(x.v[k],l,r)}`).join(', ')}">${ok.map(x=>`<i class="${x.cls}" style="left:${Math.round((1-x.v[k])*100)}%"></i>`).join('')}</div><span>${r}</span></div>`).join('')}</div>`;
+}
 
 /* ---------- intake ---------- */
 const emptyIntake=()=>({room:null,budget:null,keep:[]});
@@ -670,36 +822,40 @@ function intakeLine(it){
  else if(it.keep.length)parts.push(`${listNL(it.keep.map(k=>KEEP_L[k]))} ${it.keep.length>1?'blijven':'blijft'} staan`);
  const s=parts.join(', ');return s?s[0].toUpperCase()+s.slice(1):'';
 }
-const budgetOK=(pr,b)=>!b||b==='onb'||pr.length<=({b1:1,b2:2,b3:3,b4:3})[b];
+const budgetOK=(k,b)=>!b||b==='onb'||k<=({b1:1,b2:2,b3:3,b4:3})[b];
 
 /* ---------- codes en links ---------- */
-const ascii=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z]/g,'').slice(0,14)||'Partner';
-function enc(name,r,it){let n=0n;for(let i=N-1;i>=0;i--)n=n*3n+BigInt(r[i]||0);const ri=Math.max(0,ROOMS.indexOf(it.room)),bi=Math.max(0,BUDG.indexOf(it.budget)),km=KEEP.reduce((m,k,i)=>it.keep.includes(k)?m|(1<<i):m,0);n=((n*4n+BigInt(ri))*6n+BigInt(bi))*32n+BigInt(km);return`${ascii(name)}-2-${n.toString(36).toUpperCase()}`;}
+// Versie 3: per kaart 0 niks, 1 mooi, 2 top, 3 niet getoond. Versie 1 en 2 blijven leesbaar.
+const ascii=n=>String(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z]/g,'').slice(0,14)||'Partner';
+function enc(name,r,it){let n=0n;for(let i=N-1;i>=0;i--)n=n*4n+BigInt(r[i]==null?3:r[i]);const ri=Math.max(0,ROOMS.indexOf(it.room)),bi=Math.max(0,BUDG.indexOf(it.budget)),km=KEEP.reduce((m,k,i)=>it.keep.includes(k)?m|(1<<i):m,0);n=((n*4n+BigInt(ri))*6n+BigInt(bi))*32n+BigInt(km);return`${ascii(name)}-3-${n.toString(36).toUpperCase()}`;}
 function dec(code){
- const m=String(code||'').trim().replace(/\s+/g,'').replace(/^#/,'').match(/^([A-Za-zÀ-ÿ]{1,20})-([12])-([0-9A-Za-z]{1,20})$/);if(!m)return null;
+ const m=String(code||'').trim().replace(/\s+/g,'').replace(/^#/,'').match(/^([A-Za-zÀ-ÿ]{1,20})-([123])-([0-9A-Za-z]{1,20})$/);if(!m)return null;
  let n=0n;for(const ch of m[3].toLowerCase()){const v=parseInt(ch,36);if(isNaN(v))return null;n=n*36n+BigInt(v);}
  const it=emptyIntake();
- if(m[2]==='2'){const km=Number(n%32n);n/=32n;const bi=Number(n%6n);n/=6n;const ri=Number(n%4n);n/=4n;it.room=ROOMS[ri]||null;it.budget=BUDG[bi]||null;it.keep=KEEP.filter((k,i)=>km&(1<<i));}
- const r=[];for(let i=0;i<N;i++){r.push(Number(n%3n));n/=3n;}if(n!==0n)return null;
+ if(m[2]!=='1'){const km=Number(n%32n);n/=32n;const bi=Number(n%6n);n/=6n;const ri=Number(n%4n);n/=4n;it.room=ROOMS[ri]||null;it.budget=BUDG[bi]||null;it.keep=KEEP.filter((k,i)=>km&(1<<i));}
+ const base=m[2]==='3'?4n:3n,r=[];for(let i=0;i<N;i++){const d=Number(n%base);r.push(d===3?null:d);n/=base;}if(n!==0n)return null;
+ if(r.every(x=>x==null))return null;
  return{name:m[1].slice(0,14),r,it};
 }
 
 /* ---------- app ---------- */
 let S=null,busy=false,homeArm=0;
-const fresh=()=>({view:'start',mode:null,names:['',''],resp:[Array(N).fill(null),Array(N).fill(null)],person:0,pos:0,inter:false,tab:'samen',rating:0,note:'',demo:false,invite:null,intake:emptyIntake(),m:{p:[{t0:null,t1:null,undo:0},{t0:null,t1:null,undo:0}],clicks:0,tabs:[]}});
-const LS='woonmatch-v2';
+const emptyDuel=()=>({pair:'',bank:[null,null],licht:[null,null],kleed:[null,null]});
+const fresh=()=>({view:'start',mode:null,names:['',''],resp:[Array(N).fill(null),Array(N).fill(null)],seq:[[],[]],person:0,pos:0,tab:'samen',rating:0,note:'',demo:false,invite:null,intake:emptyIntake(),talk:null,board:null,duel:emptyDuel(),m:{p:[{t0:null,t1:null,undo:0},{t0:null,t1:null,undo:0}],clicks:0,pc:{},tabs:[],pass:0}});
+const LS='woonmatch-v3';
+const VIEWS=['start','intake','swipe','hand','res','talk','pass'];
 function save(){if(!S||S.demo)return;try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 function load(){try{const t=localStorage.getItem(LS);return t?JSON.parse(t):null;}catch(e){return null;}}
 function wipe(){try{localStorage.removeItem(LS);}catch(e){}}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3200);}
-function show(v){S.view=v;for(const id of['start','intake','swipe','hand','res'])$('#v-'+id).hidden=id!==v;window.scrollTo(0,0);if(v!=='start')save();}
-function fan(el,ids){el.innerHTML=ids.map(id=>`<div class="fc">${art(CARDS.findIndex(c=>c.id===id))}</div>`).join('');}
+function show(v){S.view=v;for(const id of VIEWS)$('#v-'+id).hidden=id!==v;window.scrollTo(0,0);if(v!=='start')save();}
+function fan(el,ids){el.innerHTML=ids.map(id=>`<div class="fc">${art(id)}</div>`).join('');}
 const clean=n=>String(n||'').replace(/[^A-Za-zÀ-ÿ' -]/g,'').trim().slice(0,14);
 
 function setMode(m,pre){
  S.mode=m;S.invite=pre?pre.code:null;$('#modeList').hidden=true;$('#setup').hidden=false;$('#err').textContent='';
  $('#fB').hidden=m!=='duo';$('#fC').hidden=m!=='join'||!!pre;
- const jn=$('#joinNote');jn.hidden=!pre;if(pre)jn.textContent=`Je doet mee met ${pre.name}. Vul je naam in en swipe dezelfde kaarten. Daarna zien jullie samen het gezamenlijke moodboard.`;
+ const jn=$('#joinNote');jn.hidden=!pre;if(pre)jn.textContent=`Je doet mee met ${pre.name}. Vul je naam in en swipe dezelfde soort kaarten. Daarna zien jullie samen het gezamenlijke moodboard.`;
  $('#setupT').textContent=m==='duo'?'Wie doen er mee?':m==='solo'?'Hoe heet je?':pre?'Je bent uitgenodigd':'Vul de code van je partner in';
  try{$('#nA').focus({preventScroll:true});}catch(e){}
 }
@@ -710,22 +866,59 @@ function renderIntake(){
  $('#inLead').textContent=duo?'Vul dit samen in. Zo passen de tips en producten beter bij jullie. Alles is optioneel.':'Zo passen de tips en producten beter bij jouw situatie. Alles is optioneel.';
  document.querySelectorAll('#v-intake .chips').forEach(g=>{const q=g.dataset.q;g.querySelectorAll('button').forEach(b=>{const v=b.dataset.v,on=q==='keep'?S.intake.keep.includes(v):S.intake[q]===v;b.setAttribute('aria-pressed',on);});});
 }
-function startSwipe(){S.pos=0;S.inter=false;S.m.p[S.person].t0=Date.now();show('swipe');renderSwipe();save();}
+function startSwipe(){S.pos=0;S.seq[S.person]=[];S.m.p[S.person].t0=Date.now();show('swipe');renderSwipe();save();}
+
+/* ---------- slimme kaartvolgorde ---------- */
+// Eerst acht kamers, één per stijl, voor iedereen gelijk. Daarna kiest de app: meestal wat bij je past,
+// soms bewust iets anders. Na 12 kamers mag je stoppen als je smaak al duidelijk is.
+// In S.seq staat per persoon wat er getoond is: kaartnummers, -1 = tussenscherm details,
+// -4 = stopvraag open, -2 = gestopt, -3 = toch doorgaan.
+const FIRST=(()=>{const r=rng(20261204),ks=KEYS.slice();for(let i=ks.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]];}return ks.map((k,i)=>CARDS.findIndex(c=>c.id===k+(i%2?'b':'a')));})();
+const DORDER=ORDER.slice(NS);
+const EXPLORE=[10,13];
+const sceneN=p=>S.seq[p].filter(i=>i>=0&&i<NS).length;
+const stopState=p=>{const m=S.seq[p].find(x=>x<=-2);return m===undefined?0:m;};
+function likedMean(r){let W=0;const s={};AX.forEach(([k])=>s[k]=0);CARDS.forEach((c,i)=>{const w=r[i]===2?2:r[i]===1?1:0;if(!w)return;W+=w;AX.forEach(([k])=>s[k]+=w*c.a[k]);});if(!W)return null;AX.forEach(([k])=>s[k]/=W);return s;}
+const adist=(a,b)=>AX.reduce((t,[k])=>t+Math.abs(a[k]-b[k]),0)/AX.length;
+function pickScene(p){
+ const seen=new Set(S.seq[p]),rem=[...Array(NS).keys()].filter(i=>!seen.has(i));if(!rem.length)return null;
+ const r=S.resp[p],n=sceneN(p),pr=prof(r),lm=likedMean(r),explore=EXPLORE.includes(n);
+ const sc=i=>{const c=CARDS[i],tb=ORDER.indexOf(i)/1000;if(explore)return(lm?adist(c.a,lm):0)-tb;return pr[c.st]+(lm?.3*(1-adist(c.a,lm)):0)-tb;};
+ return rem.reduce((b,i)=>sc(i)>sc(b)?i:b);
+}
+function stable(p){
+ const r=S.resp[p],sc=S.seq[p].filter(i=>i>=0&&i<NS);if(sc.length<12)return false;
+ const sub=k=>{const rr=Array(N).fill(null);sc.slice(0,k).forEach(i=>rr[i]=r[i]);return prof(rr);};
+ const a=sub(sc.length),b=sub(sc.length-3),ta=tops(a),tb=tops(b);
+ return a[ta[0]]>=.2&&ta[0]===tb[0]&&!flat(a)&&sc.filter(i=>r[i]>=1).length>=2;
+}
+function nextItem(p){
+ const seq=S.seq[p],n=sceneN(p),st=stopState(p);
+ if(n<NS&&st!==-2){if(n<FIRST.length)return FIRST[n];if(st===0&&stable(p))return -4;return pickScene(p);}
+ if(!seq.includes(-1))return -1;
+ const d=DORDER.find(i=>!seq.includes(i));return d===undefined?null:d;
+}
+function cur(){const p=S.person;let x=S.seq[p][S.pos];if(x===undefined){x=nextItem(p);if(x===null)return null;S.seq[p][S.pos]=x;}return x;}
+function counts(p){const ans=S.seq[p].slice(0,S.pos).filter(i=>i>=0).length,plan=(stopState(p)===-2?sceneN(p):NS)+(N-NS);return{ans,plan};}
+function step(){S.pos++;S.seq[S.person].length=S.pos;if(cur()===null)personDone();else{renderSwipe();save();}}
 
 const PROMPTS=['Zou je hier willen wonen?','Hoe voelt deze kamer?','Thuiskomen in deze ruimte?','Past dit bij jullie?'];
-function cardHTML(ci,back){const c=CARDS[ci];const cap=c.kind==='s'?`<b>Woonkamer</b><small>${PROMPTS[ci%PROMPTS.length]}</small>`:`<b>${esc(c.title)}</b><small>Zou je deze materialen en kleuren in huis willen?</small>`;
- return`<div class="card ${back?'back':'front'}" data-ci="${ci}" ${back?'aria-hidden="true"':`role="group" aria-label="Kaart ${S.pos+1} van ${N}"`}><div class="art">${art(ci)}</div><div class="cap">${cap}</div>${back?'':'<span class="stamp yes" aria-hidden="true">Mooi</span><span class="stamp no" aria-hidden="true">Niks</span><span class="stamp sup" aria-hidden="true">Top</span>'}</div>`;}
+function cardHTML(ci,num,plan){const c=CARDS[ci];const cap=c.kind==='s'?`<b>Woonkamer</b><small>${PROMPTS[ci%PROMPTS.length]}</small>`:`<b>${esc(c.title)}</b><small>Zou je deze materialen en kleuren in huis willen?</small>`;
+ return`<div class="card front" data-ci="${ci}" role="group" aria-label="Kaart ${num} van ${plan}"><div class="art">${art(ci)}</div><div class="cap">${cap}</div><span class="stamp yes" aria-hidden="true">Mooi</span><span class="stamp no" aria-hidden="true">Niks</span><span class="stamp sup" aria-hidden="true">Top</span></div>`;}
 function ctrlOn(on){for(const id of['bNo','bSup','bYes'])$('#'+id).disabled=!on;}
 function renderSwipe(){
- const p=S.person;$('#who').textContent=S.names[p]||'Jij';
- $('#round').textContent=S.pos<NS||(S.pos===NS&&!S.inter)?'· ronde 1, sfeer':'· ronde 2, details';
- $('#count').textContent=`${Math.min(S.pos+1,N)} van ${N}`;
- $('#bar').style.width=(S.pos/N*100)+'%';$('#bUndo').disabled=S.pos===0;
+ const p=S.person,x=cur();if(x===null){personDone();return;}
+ const{ans,plan}=counts(p);
+ $('#who').textContent=S.names[p]||'Jij';
+ $('#round').textContent=x>=NS||x===-1?'· ronde 2, details':'· ronde 1, sfeer';
+ $('#count').textContent=`${Math.min(ans+1,plan)} van ${plan}`;
+ $('#bar').style.width=(ans/plan*100)+'%';$('#bUndo').disabled=S.pos===0;
  const deck=$('#deck');
- if(S.pos===NS&&!S.inter){deck.innerHTML=`<div class="card inter"><div><p class="mb-k">Ronde 2 van 2</p><h3>Nu de details</h3><p>Acht kaarten met materialen en kleuren. Kies wat je zou willen voelen en zien in huis. Daarmee wordt het moodboard concreter.</p><button class="btn hot" id="interGo" type="button">Verder</button></div></div>`;$('#interGo').onclick=()=>{S.inter=true;renderSwipe();save();};ctrlOn(false);return;}
+ if(x===-1){deck.innerHTML=`<div class="card inter"><div><p class="mb-k">Ronde 2 van 2</p><h3>Nu de details</h3><p>Acht kaarten met materialen en kleuren. Kies wat je zou willen voelen en zien in huis. Daarmee wordt het moodboard concreter.</p><button class="btn hot" id="interGo" type="button">Verder</button></div></div>`;$('#interGo').onclick=step;ctrlOn(false);return;}
+ if(x<=-2){deck.innerHTML=`<div class="card inter"><div><p class="mb-k">Na ${sceneN(p)} kamers</p><h3>Je smaak is al duidelijk</h3><p>Je laatste keuzes wijzen steeds dezelfde kant op. Je mag de overige ${NS-sceneN(p)} kamers overslaan en meteen door naar de details.</p><div class="row cen"><button class="btn hot" id="stopGo" type="button">Door naar de details</button><button class="btn ghost" id="stopNo" type="button">Toch alle kamers</button></div></div></div>`;
+  $('#stopGo').onclick=()=>{S.seq[p][S.pos]=-2;step();};$('#stopNo').onclick=()=>{S.seq[p][S.pos]=-3;step();};ctrlOn(false);try{$('#stopGo').focus({preventScroll:true});}catch(e){}return;}
  ctrlOn(true);
- const a=ORDER[S.pos],b=ORDER[S.pos+1],showB=b!==undefined&&S.pos+1!==NS;
- deck.innerHTML=(showB?cardHTML(b,true):'')+cardHTML(a,false);
+ deck.innerHTML=(ans+1<plan?'<div class="card back blank" aria-hidden="true"></div>':'')+cardHTML(x,ans+1,plan);
  bindDrag(deck.querySelector('.card.front'));
 }
 function stamps(el,dx,dy){const q=(s,v)=>{const n=el.querySelector('.stamp.'+s);if(n)n.style.opacity=Math.max(0,Math.min(1,v));};q('yes',dx/90);q('no',-dx/90);q('sup',Math.abs(dx)<60?-dy/100:0);}
@@ -738,23 +931,98 @@ function bindDrag(el){
 }
 function decide(v){
  if(busy||S.view!=='swipe')return;
- if(S.pos===NS&&!S.inter){S.inter=true;renderSwipe();return;}
+ const x=S.seq[S.person][S.pos];if(x==null||x<0)return;
  const el=$('#deck .card.front');if(!el)return;busy=true;
- S.resp[S.person][ORDER[S.pos]]=v;
+ S.resp[S.person][x]=v;
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  stamps(el,v===1?120:v===0?-120:0,v===2?-140:0);
  el.style.transform=v===2?'translate(0,-130%)':`translate(${v?150:-150}%,30px) rotate(${v?18:-18}deg)`;el.style.opacity='0';
- setTimeout(()=>{busy=false;S.pos++;if(S.pos>=N)personDone();else{renderSwipe();save();}},rm?10:230);
+ setTimeout(()=>{busy=false;step();},rm?10:230);
 }
-function undo(){if(busy||S.pos===0||S.view!=='swipe')return;if(S.pos===NS)S.inter=false;S.pos--;S.resp[S.person][ORDER[S.pos]]=null;S.m.p[S.person].undo++;renderSwipe();save();}
-function personDone(){S.m.p[S.person].t1=Date.now();if(S.mode==='duo'&&S.person===0){S.person=1;S.pos=0;S.inter=false;showHand();}else{S.tab='samen';show('res');renderRes();}save();}
-function showHand(){const[a,b]=S.names;fan($('#handArt'),['sca','mcb','orb']);$('#handT').textContent=`Klaar, ${a}!`;$('#handP').textContent=`Geef de telefoon aan ${b}. Niet meekijken: ${b} swipet dezelfde ${N} kaarten. Daarna zien jullie samen de uitslag.`;$('#handGo').textContent=`${b}, start maar`;show('hand');}
+function undo(){if(busy||S.pos===0||S.view!=='swipe')return;const p=S.person;S.pos--;const x=S.seq[p][S.pos];S.seq[p].length=S.pos+1;if(x>=0){S.resp[p][x]=null;S.m.p[p].undo++;}else if(x<=-2)S.seq[p][S.pos]=-4;renderSwipe();save();}
+function personDone(){S.m.p[S.person].t1=Date.now();if(S.mode==='duo'&&S.person===0){S.person=1;S.pos=0;S.seq[1]=[];showHand();}else{S.tab='samen';show('res');renderRes();}save();}
+function showHand(){const[a,b]=S.names;fan($('#handArt'),['sca','mcb','orb']);$('#handT').textContent=`Klaar, ${a}!`;$('#handP').textContent=`Geef de telefoon aan ${b}. Niet meekijken: ${b} swipet nu ook door de kamers en materialen. Daarna zien jullie samen de uitslag.`;$('#handGo').textContent=`${b}, start maar`;show('hand');}
+
+/* ---------- bespreekronde en vetojoker ---------- */
+function talkItems(){
+ const ra=S.resp[0],rb=S.resp[1],pa=prof(ra),pb=prof(rb),{one}=groups(ra,rb);
+ let a=tops(pa)[0],b=tops(pb)[0];
+ if(a===b)b=tops(shared(pa,pb)).find(k=>k!==a);
+ const comp=pa[a]||pb[b]?[0,1,2,3].map(n=>'x'+a+b+n):[];
+ return one.map(i=>CARDS[i].id).concat(comp);
+}
+function startTalk(){S.talk={items:talkItems(),i:0,dec:{},veto:[3,3],done:false};show('talk');renderTalk();save();}
+function renderTalk(){
+ const t=S.talk,v=$('#v-talk');
+ if(!t){show('res');renderRes();return;}
+ if(t.i>=t.items.length){finishTalk();return;}
+ const id=t.items[t.i],c=cd(id),ci=CARDS.indexOf(c),[A,B]=S.names;
+ let who;
+ if(c.kind==='c')who=`<b>Nieuwe mengvorm</b><small>${esc(c.title)}</small>`;
+ else{const la=S.resp[0][ci]>=1,l=la?A:B,o=la?B:A,seen=S.resp[la?1:0][ci]!=null;who=`<b>${esc(l)} vond dit mooi</b><small>${seen?esc(o)+' niet':esc(o)+' heeft deze kaart niet gezien'}</small>`;}
+ v.innerHTML=`<div class="sw talk">
+ <div class="sw-head"><div><b>Bespreekronde</b>${S.mode==='join'?` <span>· samen met ${esc(A)}</span>`:''}</div><span>${t.i+1} van ${t.items.length}</span></div>
+ <div class="prog"><i style="width:${t.i/t.items.length*100}%"></i></div>
+ <div class="deck"><div class="card front static" role="group" aria-label="Bespreekkaart ${t.i+1} van ${t.items.length}"><div class="art">${art(id)}</div><div class="cap">${who}</div></div></div>
+ <p class="tq">Praat er even over. Mag dit op jullie gezamenlijke moodboard?</p>
+ <div class="tb"><button class="btn ghost" type="button" data-d="out">Eruit</button><button class="btn ghost" type="button" data-d="twijfel">Twijfel</button><button class="btn hot" type="button" data-d="in">Erin</button></div>
+ <div class="vetos"><span>Vetojoker</span>${[0,1].map(p=>`<button class="vt" type="button" data-v="${p}" ${t.veto[p]?'':'disabled'} aria-label="Veto van ${esc(S.names[p])}, nog ${t.veto[p]} over">Veto ${esc(S.names[p])} <b>${t.veto[p]}</b></button>`).join('')}</div>
+ <p class="hint">Een veto streept iets definitief weg, ook als de ander het mooi vindt. Iedereen heeft er 3.</p>
+ <div class="row tnav"><button class="link" type="button" id="tBack" ${t.i?'':'disabled'}>Vorige</button><button class="link" type="button" id="tStop">Stoppen en uitslag bekijken</button></div>
+</div>`;
+ const go=d=>{t.dec[id]=d;t.i++;renderTalk();save();};
+ v.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go(b.dataset.d));
+ v.querySelectorAll('.vt').forEach(b=>b.onclick=()=>{const p=+b.dataset.v;if(!t.veto[p])return;t.veto[p]--;go('veto'+p);});
+ $('#tBack').onclick=()=>{if(!t.i)return;t.i--;const k=t.items[t.i],d=t.dec[k];if(d&&d.startsWith('veto'))t.veto[+d.slice(4)]++;delete t.dec[k];renderTalk();save();};
+ $('#tStop').onclick=finishTalk;
+}
+function finishTalk(){
+ const t=S.talk,ids=groups(S.resp[0],S.resp[1]).both.map(i=>CARDS[i].id),tw=[],out=[],veto=[];
+ t.items.forEach(id=>{const d=t.dec[id];if(d==='in')ids.push(id);else if(d==='out')out.push(id);else if(d&&d.startsWith('veto'))veto.push(id);else tw.push(id);});
+ S.board={ids,tw,out,veto};t.done=true;S.tab='samen';show('res');renderRes();save();toast('Jullie moodboard is bijgewerkt');
+ setTimeout(()=>{try{$('#panel-samen .mb').scrollIntoView({block:'start'});}catch(e){}},60);
+}
+function boardProf(b){const sc={};KEYS.forEach(k=>sc[k]=0);let any=0;b.ids.forEach(id=>{const c=cd(id);if(!c)return;any=1;const f=c.kind==='d'?.6:1;for(const k in c.w)sc[k]+=c.w[k]*f;});b.veto.forEach(id=>{const c=cd(id);if(c)for(const k in c.w)sc[k]-=c.w[k]*.5;});const p=normP(sc);return any&&KEYS.some(k=>p[k])?p:null;}
+// Gezamenlijk profiel: na de bespreekronde telt het moodboard voor de helft mee.
+function sharedP(pa,pb){const s=shared(pa,pb);if(!S.board)return s;const bp=boardProf(S.board);if(!bp)return s;const p={};KEYS.forEach(k=>p[k]=.5*s[k]+.5*bp[k]);return p;}
+function boardEdit(){
+ const b=S.board,item=(id,act,lab)=>`<div class="th"><div class="tart">${art(id)}${act?`<button class="bx" type="button" data-${act}="${id}" aria-label="${lab}: ${esc(thLabel(id))}">${act==='rm'?'×':'+'}</button>`:''}</div><span>${esc(thLabel(id))}</span></div>`;
+ const back=b.tw.concat(b.out);
+ return`<section class="sec"><h3>Pas jullie moodboard aan</h3><p>Haal beelden weg of zet ze er alsnog op. Het moodboard en jullie stijl passen zich meteen aan.</p>
+ <div class="grp"><h4>Op het moodboard: ${b.ids.length}</h4>${b.ids.length?`<div class="thumbs">${b.ids.map(id=>item(id,'rm','Haal van het moodboard')).join('')}</div>`:'<p class="empty">Nog leeg. Zet hieronder iets terug.</p>'}</div>
+ ${back.length?`<div class="grp"><h4>Twijfel en eruit: ${back.length}</h4><div class="thumbs">${back.map(id=>item(id,'add','Zet op het moodboard')).join('')}</div></div>`:''}
+ ${b.veto.length?`<div class="grp"><h4>Weggestreept met een veto: ${b.veto.length}</h4><p>Deze komen niet meer terug.</p><div class="thumbs vetoed">${b.veto.map(id=>item(id)).join('')}</div></div>`:''}
+ </section>`;
+}
+
+/* ---------- duel en producten ---------- */
+function duelPair(ps){const t=tops(ps).filter(k=>ps[k]>0);return t.length>=2?[t[0],t[1]]:null;}
+function duelWin(c){const pr=S.duel.pair;if(!pr)return null;const v=S.duel[c];if(v[0]==null||v[0]!==v[1])return null;return PRODUCTS[v[0]?pr.slice(2):pr.slice(0,2)][c];}
+function duelRes(c,k1,k2){const v=S.duel[c];if(v[0]==null&&v[1]==null)return'Nog geen keuze.';if(v[0]==null||v[1]==null)return`Nu ${esc(S.names[v[0]==null?0:1])} nog.`;if(v[0]===v[1])return`Allebei voor ${STY[v[0]?k2:k1].name}. Deze komt bovenaan bij de producten.`;return`Jullie kiezen verschillend. Tip: neem voor het grote stuk de basisstijl, ${STY[k1].name}, en gebruik de andere stijl als accent.`;}
+function duelSec(ps){
+ const pr=duelPair(ps);if(!pr)return'';const[k1,k2]=pr,cats=CATS.filter(c=>!(c==='bank'&&S.intake.keep.includes('bank')));
+ if(S.duel.pair!==k1+k2)S.duel=Object.assign(emptyDuel(),{pair:k1+k2});
+ return`<section class="sec" id="duel"><h3>Duel: kies samen</h3><p>Per onderdeel twee echte producten: links uit ${STY[k1].name}, rechts uit ${STY[k2].name}. Tik allebei op je eigen naam bij je favoriet.</p>
+ ${cats.map(c=>{const v=S.duel[c];return`<div class="duel"><h4>${CAT[c]}</h4><div class="dg">${[PRODUCTS[k1][c],PRODUCTS[k2][c]].map((x,j)=>`<div class="dp${v[0]===j&&v[1]===j?' win':''}"><div class="pimg">${prodIcon(x.t,x.c)}</div><small>${STY[x.st].name} · ${esc(x.winkel)}</small><b>${esc(x.naam)}</b><div class="dv" role="group" aria-label="Wie kiest dit?">${[0,1].map(p=>`<button type="button" class="dvb" data-cat="${c}" data-p="${p}" data-j="${j}" aria-pressed="${v[p]===j}">${esc(S.names[p])}</button>`).join('')}</div></div>`).join('<span class="vs">of</span>')}</div><p class="dres" aria-live="polite">${duelRes(c,k1,k2)}</p></div>`;}).join('')}</section>`;
+}
+function shopItems(p,it,duo){
+ const t=tops(p).filter(k=>p[k]>0);if(!t.length)return[];const[k1,k2]=t,b=it.budget,keepB=it.keep.includes('bank'),out=[];
+ CATS.forEach(c=>{if(c==='bank'&&keepB)return;const x=(duo&&duelWin(c))||PRODUCTS[k1][c];if(budgetOK(x.k,b))out.push(x);else if(k2&&budgetOK(PRODUCTS[k2][c].k,b))out.push(PRODUCTS[k2][c]);});
+ if(k2)for(const c of['licht','kleed','bank']){const x=PRODUCTS[k2][c];if(out.includes(x)||(c==='bank'&&keepB)||!budgetOK(x.k,b))continue;out.push(x);break;}
+ return out.slice(0,4);
+}
+const priceTxt=x=>x.prijs?`<span>ca. ${x.prijs}</span>`:`<span title="Prijsklasse" aria-label="Prijsklasse ${x.k} van 3">${'€'.repeat(x.k)}</span>`;
+function shop(p,it,duo){
+ const items=shopItems(p,it,duo);if(!items.length)return'<p class="empty">Nog geen producten: er is nog geen stijl gekozen.</p>';
+ const flt=[];if(it.budget&&it.budget!=='onb')flt.push(`budget ${BUDG_L[it.budget]}`);if(it.keep.includes('bank'))flt.push('geen bank, want die blijft staan');if(duo&&CATS.some(c=>duelWin(c)))flt.push('jullie keuzes in het duel');
+ return`${flt.length?`<p class="il2">Afgestemd op: ${flt.join(', ')}.</p>`:''}<div class="shop">${items.map(x=>`<div class="prod"><div class="pimg">${prodIcon(x.t,x.c)}</div><small>${CAT[x.cat]} · ${STY[x.st].name}</small><b>${esc(x.naam)}</b><div class="pr">${priceTxt(x)}<a class="btn ghost plink" href="${esc(x.url)}" target="_blank" rel="noopener nofollow" data-pid="${x.id}">Bekijk bij ${esc(x.winkel)}</a></div></div>`).join('')}</div><p class="note">Echte producten bij webshops, gekozen bij deze stijl. Dit zijn gewone links: WoonMatch krijgt er nog geen vergoeding voor en niemand betaalt voor een plek. Prijzen zijn een indicatie en kunnen veranderen.</p>`;
+}
 
 /* ---------- resultaat ---------- */
 function moodboard(p,lk,label){
  const t=tops(p),k1=t[0],st=STY[k1];
  if(!p[k1])return`<div class="mb mb-empty"><div class="mb-card"><p class="mb-k">${esc(label)}</p><h3>Nog geen favorieten</h3><p>Er is nog niets naar rechts geswipet. Probeer het opnieuw en kies telkens wat het dichtst in de buurt komt van wat je mooi vindt.</p></div></div>`;
- const sf=k=>lk.find(i=>CARDS[i].kind==='s'&&(!k||CARDS[i].st===k));
+ const sf=k=>lk.find(i=>{const c=cd(i);return c&&c.kind!=='d'&&(!k||c.st===k);});
  const hero=sf(k1)??sf(t[1])??sf()??CARDS.findIndex(c=>c.st===k1);
  const more=lk.filter(i=>i!==hero).slice(0,2);
  if(more.length<2)more.push(...[CARDS.findIndex(c=>c.id===k1+'b'),CARDS.findIndex(c=>c.id===t[1]+'a')].filter(i=>i!==hero&&!more.includes(i)).slice(0,2-more.length));
@@ -771,7 +1039,7 @@ function moodboard(p,lk,label){
 </div>`;}
 function bars(p){const mx=Math.max(...KEYS.map(k=>p[k]))||1;return`<div class="bars">${tops(p).map(k=>`<div class="bar"><span>${STY[k].name}</span><div class="track" role="img" aria-label="${STY[k].name} ${pct(p[k])}%"><i style="width:${Math.round(p[k]/mx*100)}%;background:${STY[k].col}"></i></div><b>${pct(p[k])}%</b></div>`).join('')}</div>`;}
 function cbars(pa,pb,A,B){const mx=Math.max(...KEYS.map(k=>Math.max(pa[k],pb[k])))||1,w=v=>Math.round(v/mx*100);const sum={};KEYS.forEach(k=>sum[k]=pa[k]+pb[k]);return`<div class="legend"><span><i class="ba"></i>${esc(A)}</span><span><i class="bb"></i>${esc(B)}</span></div><div class="bars">${tops(sum).map(k=>`<div class="cbar"><span>${STY[k].name}</span><div class="tr" role="img" aria-label="${STY[k].name}: ${esc(A)} ${pct(pa[k])}%, ${esc(B)} ${pct(pb[k])}%"><i class="ba" style="width:${w(pa[k])}%"></i><i class="bb" style="width:${w(pb[k])}%"></i></div><b>${pct(pa[k])}% / ${pct(pb[k])}%</b></div>`).join('')}</div>`;}
-const thLabel=i=>{const c=CARDS[i];return c.kind==='s'?STY[c.st].name:c.names.join(', ');};
+const thLabel=x=>{const c=cd(x);return c.kind==='s'?STY[c.st].name:c.kind==='c'?c.title:c.names.join(', ');};
 function thumbs(list,tagFn){if(!list.length)return'<p class="empty">Geen kaarten in deze groep.</p>';return`<div class="thumbs">${list.map(i=>`<div class="th"><div class="tart">${tagFn?tagFn(i):''}${art(i)}</div><span>${esc(thLabel(i))}</span></div>`).join('')}</div>`;}
 function compromise(pa,pb,ps){
  const a=tops(pa)[0],b=tops(pb)[0],s=tops(ps),[A,B]=S.names.map(esc);
@@ -795,21 +1063,18 @@ function nextSteps(p,it,solo){
  const tips=keep.map(x=>you(KEEP_TIP[x],solo));
  return`<ol class="steps">${s.map(x=>`<li>${x}</li>`).join('')}</ol>${tips.length?`<ul class="keep">${tips.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
 }
-function shopItems(p,it){const[k1,k2]=tops(p);const ok=x=>budgetOK(x[4],it.budget)&&!(x[0]==='sofa'&&it.keep.includes('bank'));const own=STY[k1].prod.filter(ok);let items=own.slice(0,3);if(p[k2]&&k2!==k1){const x=STY[k2].prod.filter(ok).find(y=>!items.includes(y));if(x)items.push(x);}for(const x of own)if(items.length<4&&!items.includes(x))items.push(x);return items.slice(0,4);}
-function shop(p,sponsor,it){
- if(!p[tops(p)[0]])return'<p class="empty">Nog geen producten: er is nog geen stijl gekozen.</p>';
- const items=shopItems(p,it),flt=[];if(it.budget&&it.budget!=='onb')flt.push(`budget ${BUDG_L[it.budget]}`);if(it.keep.includes('bank'))flt.push('geen bank, want die blijft staan');
- return`${flt.length?`<p class="il2">Afgestemd op: ${flt.join(', ')}.</p>`:''}<div class="shop">${items.map(([t,c,n,cat,pr],i)=>`<div class="prod"><div class="pimg">${sponsor&&i===1?'<span class="chip">Gesponsord</span>':''}${prodIcon(t,c)}</div><small>${cat}</small><b>${n}</b><div class="pr"><span title="Prijsklasse" aria-label="Prijsklasse ${pr.length} van 3">${pr}</span><button class="btn ghost partner" type="button">Bekijk bij partner</button></div></div>`).join('')}</div><p class="note">Voorbeeldproducten, nog niet van echte winkels. ${sponsor?'Gesponsorde producten tonen we alleen als ze bij jullie moodboard passen.':''}</p>`;
-}
 function metrics(){
  const it=S.intake,n=S.mode==='solo'?1:2,out={modus:S.demo?'voorbeeld':S.mode,ruimte:it.room?ROOM_L[it.room]:'-',budget:it.budget?BUDG_L[it.budget]:'-',blijft:it.keep.length?it.keep.join(', '):'-'};
  let done=0;
- for(let i=0;i<n;i++){const mm=S.m.p[i],r=S.resp[i],c=[0,0,0];r.forEach(x=>{if(x!=null)c[x]++;});if(r.every(x=>x!=null))done++;const remote=S.mode==='join'&&i===0;out['duur'+(i+1)]=!remote&&mm.t0&&mm.t1?Math.round((mm.t1-mm.t0)/1000)+' sec':'-';out['keuzes'+(i+1)]=`mooi ${c[1]}, top ${c[2]}, niks ${c[0]}`;out['ongedaan'+(i+1)]=remote?'-':mm.undo;}
+ for(let i=0;i<n;i++){const mm=S.m.p[i],r=S.resp[i],c=[0,0,0];r.forEach(x=>{if(x!=null)c[x]++;});const remote=S.mode==='join'&&i===0,shown=r.slice(0,NS).filter(x=>x!=null).length;if(r.slice(NS).every(x=>x!=null)&&shown>=12)done++;out['duur'+(i+1)]=!remote&&mm.t0&&mm.t1?Math.round((mm.t1-mm.t0)/1000)+' sec':'-';out['keuzes'+(i+1)]=`mooi ${c[1]}, top ${c[2]}, niks ${c[0]}`;out['ongedaan'+(i+1)]=remote?'-':mm.undo;out['getoond'+(i+1)]=`${shown} van ${NS} kamers`;}
  out.klaar=`${done} van ${n}`;
  const pa=prof(S.resp[0]);
- if(n===2){const pb=prof(S.resp[1]),ps=shared(pa,pb),mt=match(S.resp[0],S.resp[1],pa,pb);out.favorieten=groups(S.resp[0],S.resp[1]).both.length;out.stijl=title(ps);out.match=mt.score+'%';}
+ if(n===2){const pb=prof(S.resp[1]),ps=sharedP(pa,pb),mt=match(S.resp[0],S.resp[1],pa,pb);out.favorieten=groups(S.resp[0],S.resp[1]).both.length;out.stijl=title(ps);out.match=mt.score+'%';
+  const t=S.talk;if(t){const d=Object.values(t.dec),cnt=x=>d.filter(y=>y===x).length;out.bespreek=t.done?`erin ${cnt('in')}, eruit ${cnt('out')}, twijfel ${cnt('twijfel')+t.items.length-d.length}`:'gestart, niet afgemaakt';out.veto=`${3-t.veto[0]} en ${3-t.veto[1]}`;}else{out.bespreek='-';out.veto='-';}
+  out.compromis=S.board?`${S.board.ids.filter(x=>x[0]==='x').length} van 4 erin`:'-';
+  out.duel=S.duel.pair?CATS.map(c=>{const v=S.duel[c];return v[0]==null||v[1]==null?null:`${CAT[c].toLowerCase()} ${v[0]===v[1]?'eens':'oneens'}`;}).filter(Boolean).join(', ')||'-':'-';}
  else out.stijl=title(pa);
- out.kliks=S.m.clicks;out.tabs=S.m.tabs.join(', ')||'-';out.cijfer=S.rating||'-';out.opmerking=S.note.trim()||'-';
+ out.kliks=S.m.clicks;out.productkliks=Object.entries(S.m.pc).map(([k,v])=>`${k} ${v}`).join(', ')||'-';out.paspoort=S.m.pass;out.tabs=S.m.tabs.join(', ')||'-';out.cijfer=S.rating||'-';out.opmerking=S.note.trim()||'-';
  return out;
 }
 function fbLink(){const mt=metrics(),q=['usp=pp_url'];for(const[k,id]of Object.entries(FEEDBACK.velden||{})){if(!id||mt[k]===undefined)continue;const e=String(id).startsWith('entry.')?String(id):'entry.'+id;q.push(e+'='+encodeURIComponent(String(mt[k])));}return FEEDBACK.url+(FEEDBACK.url.includes('?')?'&':'?')+q.join('&');}
@@ -825,29 +1090,40 @@ function summary(){
  return L.join('\n');
 }
 const again=()=>`<div class="again"><button class="btn ghost" id="restart" type="button">Opnieuw beginnen</button><p class="note">Hiermee wis je de uitslag op dit apparaat.</p></div>`;
+const passBtn=solo=>`<div class="row pass-cta"><button class="btn" type="button" id="toPass">Bekijk ${solo?'je':'jullie'} stijlpaspoort</button></div>`;
+function talkBox(){
+ const n=talkItems().length,j=S.mode==='join'?` Doe dit samen met ${esc(S.names[0])}, naast elkaar of aan de telefoon.`:'';
+ if(S.board){const t=S.talk,v=t?6-t.veto[0]-t.veto[1]:0;return`<div class="cta done"><div><h3>Bespreekronde gedaan</h3><p>${S.board.ids.length} ${S.board.ids.length===1?'beeld':'beelden'} op jullie moodboard${v?`, ${v} ${v===1?'veto':"veto's"} gebruikt`:''}. Het moodboard en jullie stijl hieronder zijn bijgewerkt.</p></div><button class="btn ghost" type="button" id="talkGo">Opnieuw bespreken</button></div>`;}
+ if(!n)return'';
+ return`<div class="cta"><div><h3>Bespreek samen: ${n} ${n===1?'kaart':'kaarten'}</h3><p>De kaarten waar jullie verschillend over dachten, plus nieuwe mengvormen van jullie stijlen. Kies samen: erin, eruit of twijfel. Iedereen heeft 3 veto's.${j}</p></div><button class="btn hot" type="button" id="talkGo">Start de bespreekronde</button></div>`;
+}
 function renderRes(){
- const v=$('#v-res'),[A,B]=S.names,it=S.intake,pa=prof(S.resp[0]),la=liked(S.resp[0]),il=intakeLine(it);let h='',link='';
+ const v=$('#v-res'),[A,B]=S.names,it=S.intake,pa=prof(S.resp[0]),la=liked(S.resp[0]),il=intakeLine(it),va=attrPref(S.resp[0]);let h='',link='';
  if(!S.m.tabs.includes(S.tab))S.m.tabs.push(S.tab);
  if(S.mode==='solo'){
   const k=tops(pa)[0],code=enc(A,S.resp[0],it);link=APP_URL+'#'+code;
   const wa='https://wa.me/?text='+encodeURIComponent(`Doe je mee met WoonMatch? Ik heb al geswipet. Swipe jij ook, dan zien we ons gezamenlijke moodboard: ${link}`);
-  h=`<div class="res-top"><div class="wrap solo"><div class="res-txt"><p class="who">Stijltest van ${esc(A)}</p><h2>${esc(title(pa))}</h2><p>${pa[k]?STY[k].short:'Je hebt nog niets mooi gevonden. Probeer het opnieuw en wees wat minder streng.'}</p>${il?`<p class="il">${esc(il)}</p>`:''}</div></div></div>
-  <div class="wrap"><section class="sec first"><h3>Nodig je partner uit</h3><p>Stuur deze link. Je partner swipet dezelfde kaarten, en daarna zien jullie samen het gezamenlijke moodboard.</p>
+  h=`<div class="res-top"><div class="wrap solo"><div class="res-txt"><p class="who">Stijltest van ${esc(A)}</p><h2>${esc(title(pa))}</h2><p>${pa[k]?STY[k].short:'Je hebt nog niets mooi gevonden. Probeer het opnieuw en wees wat minder streng.'}</p>${il?`<p class="il">${esc(il)}</p>`:''}${pa[k]?passBtn(true):''}</div></div></div>
+  <div class="wrap"><section class="sec first"><h3>Nodig je partner uit</h3><p>Stuur deze link. Je partner swipet dezelfde soort kaarten, en daarna zien jullie samen het gezamenlijke moodboard.</p>
    <div class="invite"><label for="inviteLink" class="mb-k">Jouw uitnodigingslink</label><input id="inviteLink" readonly value="${esc(link)}"><div class="row"><button class="btn" type="button" id="copyLink">Kopieer link</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">Stuur via WhatsApp</a></div><p class="note">Werkt de link niet? Geef dan deze code door: <b id="myCode">${esc(code)}</b>. Je partner kiest "Ik heb een code".</p></div></section>
   ${moodboard(pa,la,'Jouw moodboard')}
+  <section class="sec"><h3>Jouw kenmerken</h3>${axes([{label:A,cls:'ba',v:va}])}</section>
   <section class="sec"><h3>Hier begin je mee</h3>${nextSteps(pa,it,true)}</section>
   <section class="sec"><h3>Jouw stijlverdeling</h3>${bars(pa)}</section>
-  <section class="sec"><h3>Shop jouw look</h3>${shop(pa,false,it)}</section>
+  <section class="sec"><h3>Shop jouw look</h3>${shop(pa,it,false)}</section>
   ${feedback()}${again()}</div>`;
  }else{
-  const pb=prof(S.resp[1]),ps=shared(pa,pb),m=match(S.resp[0],S.resp[1],pa,pb),lb=liked(S.resp[1]),{both,one,no}=groups(S.resp[0],S.resp[1]),fs=meet(pa,pb);
-  const bothL=both.length?both:la.concat(lb.filter(i=>!la.includes(i)));
+  const pb=prof(S.resp[1]),ps=sharedP(pa,pb),m=match(S.resp[0],S.resp[1],pa,pb),lb=liked(S.resp[1]),{both,one,no}=groups(S.resp[0],S.resp[1]),fs=meet(pa,pb),vb=attrPref(S.resp[1]);
+  const bothL=S.board?S.board.ids:both.length?both:la.concat(lb.filter(i=>!la.includes(i)));
   const tag=i=>`<em>${esc(S.resp[0][i]>=1?A:B)}</em>`;
-  h=`<div class="res-top"><div class="wrap"><div class="fav"><b>${both.length}</b><span>${both.length===1?'favoriet':'favorieten'} gemeen</span></div><div class="res-txt"><p class="who">${esc(A)} en ${esc(B)}</p><h2>${esc(title(ps))}</h2><p>${mLabel(m.score)}. ${fs.length?`Hier vinden jullie elkaar: ${listNL(fs.map(k=>STY[k].name))}.`:'Er is nog geen stijl waar jullie allebei hoog scoren, dus het gezamenlijke moodboard combineert jullie favorieten.'}</p>${il?`<p class="il">${esc(il)}</p>`:''}<details class="how"><summary>Hoe berekenen we dit?</summary><p>Jullie stijlmatch is ${m.score}%. We kijken hoe vaak jullie dezelfde keuze maakten (mooi of niks) en hoeveel jullie stijlprofielen overlappen; beide tellen voor de helft mee.</p></details>${S.demo?'<p class="sample">Voorbeelduitslag van een fictief stel.</p>':''}</div></div></div>
+  h=`<div class="res-top"><div class="wrap"><div class="fav"><b>${both.length}</b><span>${both.length===1?'favoriet':'favorieten'} gemeen</span></div><div class="res-txt"><p class="who">${esc(A)} en ${esc(B)}</p><h2>${esc(title(ps))}</h2><p>${mLabel(m.score)}. ${fs.length?`Hier vinden jullie elkaar: ${listNL(fs.map(k=>STY[k].name))}.`:'Er is nog geen stijl waar jullie allebei hoog scoren, dus het gezamenlijke moodboard combineert jullie favorieten.'}</p>${il?`<p class="il">${esc(il)}</p>`:''}<details class="how"><summary>Hoe berekenen we dit?</summary><p>Jullie stijlmatch is ${m.score}%. We kijken alleen naar kaarten die jullie allebei zagen: hoe vaak jullie dezelfde keuze maakten (mooi of niks), en hoeveel jullie stijlprofielen overlappen. Beide tellen voor de helft mee.${S.board?' Na de bespreekronde telt jullie moodboard voor de helft mee in de gezamenlijke stijl.':''}</p></details>${S.demo?'<p class="sample">Voorbeelduitslag van een fictief stel.</p>':''}${ps[tops(ps)[0]]?passBtn(false):''}</div></div></div>
   <div class="wrap"><div class="tabs" role="tablist" aria-label="Uitslag bekijken">${[['samen','Samen'],['p0',A],['p1',B]].map(([id,l])=>`<button class="tab" role="tab" type="button" id="tab-${id}" aria-controls="panel-${id}" data-tab="${id}" aria-selected="${S.tab===id}">${esc(l)}</button>`).join('')}</div>
   <div data-panel="samen" id="panel-samen" role="tabpanel" aria-labelledby="tab-samen" ${S.tab==='samen'?'':'hidden'}>
+   ${talkBox()}
    ${moodboard(ps,bothL,'Jullie gezamenlijke moodboard')}
+   ${S.board?boardEdit():''}
    <section class="sec"><h3>Zo komen jullie stijlen samen</h3><div class="tip">${compromise(pa,pb,ps)}</div></section>
+   <section class="sec"><h3>Jullie kenmerken</h3>${axes([{label:A,cls:'ba',v:va},{label:B,cls:'bb',v:vb}])}</section>
    <section class="sec"><h3>Hier beginnen jullie mee</h3>${nextSteps(ps,it,false)}</section>
    <section class="sec"><h3>Waar jullie staan</h3>
     <div class="grp"><h4>Allebei mooi: ${both.length}</h4><p>Dit is jullie basis.</p>${thumbs(both)}</div>
@@ -855,23 +1131,72 @@ function renderRes(){
     <div class="grp"><h4>Allebei niks: ${no.length}</h4><p>Dit kunnen jullie overslaan.</p>${thumbs(no)}</div>
    </section>
    <section class="sec"><h3>Stijlverdeling</h3>${cbars(pa,pb,A,B)}</section>
-   <section class="sec"><h3>Shop de look</h3>${shop(ps,true,it)}</section>
+   ${duelSec(ps)}
+   <section class="sec"><h3>Shop de look</h3>${shop(ps,it,true)}</section>
   </div>
-  <div data-panel="p0" id="panel-p0" role="tabpanel" aria-labelledby="tab-p0" ${S.tab==='p0'?'':'hidden'}>${moodboard(pa,la,'Moodboard van '+A)}<section class="sec"><h3>Stijlverdeling van ${esc(A)}</h3>${bars(pa)}</section></div>
-  <div data-panel="p1" id="panel-p1" role="tabpanel" aria-labelledby="tab-p1" ${S.tab==='p1'?'':'hidden'}>${moodboard(pb,lb,'Moodboard van '+B)}<section class="sec"><h3>Stijlverdeling van ${esc(B)}</h3>${bars(pb)}</section></div>
+  <div data-panel="p0" id="panel-p0" role="tabpanel" aria-labelledby="tab-p0" ${S.tab==='p0'?'':'hidden'}>${moodboard(pa,la,'Moodboard van '+A)}<section class="sec"><h3>Kenmerken van ${esc(A)}</h3>${axes([{label:A,cls:'ba',v:va}])}</section><section class="sec"><h3>Stijlverdeling van ${esc(A)}</h3>${bars(pa)}</section></div>
+  <div data-panel="p1" id="panel-p1" role="tabpanel" aria-labelledby="tab-p1" ${S.tab==='p1'?'':'hidden'}>${moodboard(pb,lb,'Moodboard van '+B)}<section class="sec"><h3>Kenmerken van ${esc(B)}</h3>${axes([{label:B,cls:'bb',v:vb}])}</section><section class="sec"><h3>Stijlverdeling van ${esc(B)}</h3>${bars(pb)}</section></div>
   ${feedback()}${again()}</div>`;
  }
  v.innerHTML=h;
  const updFb=()=>{const a=$('#sendFb');if(a)a.href=fbLink();};
  v.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{S.tab=t.dataset.tab;if(!S.m.tabs.includes(S.tab))S.m.tabs.push(S.tab);v.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));v.querySelectorAll('[data-panel]').forEach(pn=>pn.hidden=pn.dataset.panel!==S.tab);updFb();save();});
  v.querySelectorAll('.rate button').forEach(b=>b.onclick=()=>{S.rating=+b.dataset.r;v.querySelectorAll('.rate button').forEach(x=>x.setAttribute('aria-pressed',x===b));updFb();save();});
- v.querySelectorAll('.partner').forEach(b=>b.onclick=()=>{S.m.clicks++;updFb();save();toast('In dit prototype zijn nog geen winkels gekoppeld. Je klik is wel geteld.');});
+ v.querySelectorAll('.plink').forEach(a=>a.addEventListener('click',()=>{const id=a.dataset.pid;S.m.clicks++;S.m.pc[id]=(S.m.pc[id]||0)+1;updFb();save();}));
+ v.querySelectorAll('.dvb').forEach(b=>b.onclick=()=>{const c=b.dataset.cat,p=+b.dataset.p,j=+b.dataset.j,y=window.scrollY;S.duel[c][p]=S.duel[c][p]===j?null:j;renderRes();window.scrollTo(0,y);save();try{v.querySelector(`.dvb[data-cat="${c}"][data-p="${p}"][data-j="${j}"]`).focus({preventScroll:true});}catch(e){}});
+ v.querySelectorAll('.bx').forEach(b=>b.onclick=()=>{const bd=S.board,y=window.scrollY;if(b.dataset.rm){const id=b.dataset.rm;bd.ids=bd.ids.filter(x=>x!==id);bd.out.push(id);}else{const id=b.dataset.add;bd.tw=bd.tw.filter(x=>x!==id);bd.out=bd.out.filter(x=>x!==id);bd.ids.push(id);}renderRes();window.scrollTo(0,y);save();});
+ const tg=$('#talkGo');if(tg)tg.onclick=startTalk;
+ const tp=$('#toPass');if(tp)tp.onclick=openPass;
  const note=$('#note');if(note)note.oninput=()=>{S.note=note.value;updFb();save();};
  const cr=$('#copyRes');if(cr)cr.onclick=()=>copy(summary());
  const cl=$('#copyLink');if(cl)cl.onclick=()=>copy(link,$('#inviteLink'));
  $('#restart').onclick=goStart;
 }
-async function copy(t,el){try{await navigator.clipboard.writeText(t);toast('Gekopieerd');}catch(e){if(el){el.focus();el.select();toast('Kopiëren lukt hier niet automatisch. De tekst is geselecteerd, kopieer hem zelf.');return;}const f=$('#fallback');if(f){f.hidden=false;f.value=t;f.focus();f.select();}toast('Kopiëren lukt hier niet automatisch. Selecteer de tekst hieronder en kopieer hem zelf.');}}
+async function copy(t,el,fb){try{await navigator.clipboard.writeText(t);toast('Gekopieerd');}catch(e){if(el){el.focus();el.select();toast('Kopiëren lukt hier niet automatisch. De tekst is geselecteerd, kopieer hem zelf.');return;}const f=fb||$('#fallback');if(f){f.hidden=false;f.value=t;f.focus();f.select();}toast('Kopiëren lukt hier niet automatisch. Selecteer de tekst hieronder en kopieer hem zelf.');}}
+
+/* ---------- stijlpaspoort ---------- */
+function passData(){
+ const solo=S.mode==='solo',pa=prof(S.resp[0]);
+ if(solo)return{solo,p:pa,names:[S.names[0]],imgs:liked(S.resp[0]),av:attrPref(S.resp[0])};
+ const pb=prof(S.resp[1]);return{solo,p:sharedP(pa,pb),names:S.names.slice(),imgs:S.board?S.board.ids.slice():groups(S.resp[0],S.resp[1]).both,av:avgA(attrPref(S.resp[0]),attrPref(S.resp[1]))};
+}
+function openPass(){S.m.pass++;show('pass');renderPass();save();}
+function passText(){
+ const d=passData(),k=tops(d.p)[0],st=STY[k],it=S.intake,il=intakeLine(it),L=[`WoonMatch stijlpaspoort van ${listNL(d.names)}`,'',`Stijl: ${title(d.p)}`,st.short];
+ if(il)L.push(il);
+ L.push('',`Kenmerken: ${axSummary(d.av)}`,`Palet: ${st.pal.map(([c,n])=>`${n} (${c.toUpperCase()})`).join(', ')}`,`Materialen: ${st.matN.join(', ')}`,`Sleutelstukken: ${st.pieces.join(', ')}`,`Wel: ${st.wel}`,`Liever niet: ${st.niet}`);
+ const pr=shopItems(d.p,it,!d.solo);if(pr.length){L.push('','Producten die passen:');pr.forEach(x=>L.push(`- ${x.naam}, ${x.winkel}${x.prijs?', ca. '+x.prijs:''}: ${x.url}`));}
+ return L.join('\n');
+}
+function renderPass(){
+ const d=passData(),k=tops(d.p)[0],st=STY[k],it=S.intake,il=intakeLine(it),v=$('#v-pass');
+ const back=`<div class="row noprint"><button class="btn ghost" type="button" id="pBack">Terug naar de uitslag</button></div>`;
+ if(!d.p[k]){v.innerHTML=`<div class="wrap pass">${back}<p>Er is nog geen stijl gekozen, dus er is nog geen stijlpaspoort.</p></div>`;$('#pBack').onclick=()=>{show('res');renderRes();};return;}
+ const pr=shopItems(d.p,it,!d.solo),imgs=d.imgs.length?d.imgs:liked(S.resp[0]);
+ const duel=!d.solo&&S.duel.pair?CATS.map(c=>{const v=S.duel[c];if(v[0]==null||v[1]==null)return null;return v[0]===v[1]?`${CAT[c]}: allebei voor ${STY[v[0]?S.duel.pair.slice(2):S.duel.pair.slice(0,2)].name}`:`${CAT[c]}: nog verschillend`;}).filter(Boolean):[];
+ v.innerHTML=`<div class="wrap pass">${back}
+ <article class="pp" aria-label="Stijlpaspoort">
+  <header class="pp-h"><p class="mb-k">Stijlpaspoort van ${esc(listNL(d.names))}</p><h2>${esc(title(d.p))}</h2><p>${st.short}</p>${il?`<p class="il">${esc(il)}</p>`:''}</header>
+  <div class="pp-grid">
+   <section><h4>Kenmerken</h4><p>${esc(axSummary(d.av))}.</p>${axes([{label:'',cls:'ba',v:d.av}])}</section>
+   <section><h4>Kleurenpalet</h4><div class="pal pp-pal">${st.pal.map(([c,n])=>`<div class="pc"><i style="background:${c}"></i><span>${n}<small>${c.toUpperCase()}</small></span></div>`).join('')}</div></section>
+   <section><h4>Materialen</h4><div class="mats">${st.mats.map((m,i)=>`<figure>${matSvg(m)}<figcaption>${st.matN[i]}</figcaption></figure>`).join('')}</div></section>
+   <section><h4>Sleutelstukken</h4><ul>${st.pieces.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Wel:</b> ${st.wel}</p><p><b>Liever niet:</b> ${st.niet}</p></section>
+  </div>
+  ${imgs.length?`<section class="pp-img"><h4>${d.solo?'Jouw':'Jullie'} favoriete beelden</h4><div class="pp-th">${imgs.slice(0,6).map(id=>`<div class="tart">${art(id)}</div>`).join('')}</div></section>`:''}
+  ${pr.length?`<section><h4>Producten die passen</h4><ul class="pp-pr">${pr.map(x=>`<li><b>${CAT[x.cat]}:</b> ${esc(x.naam)}, ${esc(x.winkel)}${x.prijs?`, ca. ${x.prijs}`:''}</li>`).join('')}</ul>${duel.length?`<p class="own">Duel: ${esc(duel.join('; '))}.</p>`:''}</section>`:''}
+  <section><h4>Hier ${d.solo?'begin je':'beginnen jullie'} mee</h4>${nextSteps(d.p,it,d.solo)}</section>
+  <p class="note">Gemaakt met WoonMatch (prototype) op ${new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}.</p>
+ </article>
+ <div class="row noprint"><button class="btn hot" type="button" id="pPrint">Printen of opslaan als PDF</button><button class="btn ghost" type="button" id="pCopy">Kopieer als tekst</button>${navigator.share?'<button class="btn ghost" type="button" id="pShare">Delen</button>':''}</div>
+ <p class="note noprint">Opslaan als PDF: kies in het printvenster "Opslaan als PDF" als printer.</p>
+ <textarea id="pFall" class="noprint" rows="10" readonly hidden aria-label="Tekst om zelf te kopiëren"></textarea>
+</div>`;
+ $('#pBack').onclick=()=>{show('res');renderRes();};
+ $('#pPrint').onclick=()=>{try{window.print();}catch(e){toast('Printen lukt hier niet. Kopieer de tekst of open de app in je browser.');}};
+ $('#pCopy').onclick=()=>copy(passText(),null,$('#pFall'));
+ const sh2=$('#pShare');if(sh2)sh2.onclick=async()=>{try{await navigator.share({title:'WoonMatch stijlpaspoort',text:passText()});}catch(e){if(e&&e.name!=='AbortError')copy(passText(),null,$('#pFall'));}};
+}
 
 /* ---------- voorbeeld ---------- */
 function demoResp(pref){return CARDS.map(c=>{let s=0;for(const k in c.w)s+=c.w[k]*(pref[k]||0);if(c.v==='B')s-=.3;return s>=1.65?2:s>=.6?1:0;});}
@@ -893,19 +1218,33 @@ $('#inGo').onclick=startSwipe;
 $('#inSkip').onclick=()=>{S.intake=emptyIntake();startSwipe();};
 $('#bNo').onclick=()=>decide(0);$('#bYes').onclick=()=>decide(1);$('#bSup').onclick=()=>decide(2);$('#bUndo').onclick=undo;
 $('#handGo').onclick=()=>{S.m.p[1].t0=Date.now();show('swipe');renderSwipe();};
-$('#home').onclick=()=>{if(S.view==='start'||S.demo){goStart();return;}if(Date.now()-homeArm<3000)goStart();else{homeArm=Date.now();toast(S.view==='res'?'Tik nog een keer om opnieuw te beginnen. De uitslag wordt dan gewist.':'Tik nog een keer om te stoppen. Je antwoorden gaan dan verloren.');}};
+$('#home').onclick=()=>{if(S.view==='start'||S.demo){goStart();return;}if(Date.now()-homeArm<3000)goStart();else{homeArm=Date.now();toast(['res','talk','pass'].includes(S.view)?'Tik nog een keer om opnieuw te beginnen. De uitslag wordt dan gewist.':'Tik nog een keer om te stoppen. Je antwoorden gaan dan verloren.');}};
 document.addEventListener('keydown',e=>{if(S.view!=='swipe'||e.target.closest('input,textarea,a,button:not(.cb)'))return;
- if(S.pos===NS&&!S.inter&&(e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();S.inter=true;renderSwipe();return;}
- if(e.repeat)return;
+ const x=S.seq[S.person][S.pos];
+ if(x===-1&&(e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();step();return;}
+ if(x==null||x<0||e.repeat)return;
  if(e.key==='ArrowRight'){e.preventDefault();decide(1);}else if(e.key==='ArrowLeft'){e.preventDefault();decide(0);}else if(e.key==='ArrowUp'){e.preventDefault();decide(2);}else if(e.key==='Backspace'||e.key==='z'){e.preventDefault();undo();}});
 
 /* ---------- start ---------- */
-function norm(d){const o=Object.assign(fresh(),d);o.intake=Object.assign(emptyIntake(),d.intake||{});if(!Array.isArray(o.intake.keep))o.intake.keep=[];const fm=fresh().m;o.m=Object.assign(fm,d.m||{});if(!Array.isArray(o.m.p)||o.m.p.length!==2)o.m.p=fm.p;if(!Array.isArray(o.m.tabs))o.m.tabs=[];if(!Array.isArray(o.resp)||o.resp.length!==2||o.resp.some(r=>!Array.isArray(r)||r.length!==N))return fresh();return o;}
-function restore(){const v=S.view;if(v==='swipe'){show('swipe');renderSwipe();}else if(v==='hand')showHand();else if(v==='intake'){show('intake');renderIntake();}else if(v==='res'){show('res');renderRes();}else show('start');}
+function norm(d){
+ const o=Object.assign(fresh(),d),f=fresh();
+ o.intake=Object.assign(emptyIntake(),d.intake||{});if(!Array.isArray(o.intake.keep))o.intake.keep=[];
+ o.m=Object.assign(f.m,d.m||{});if(!Array.isArray(o.m.p)||o.m.p.length!==2)o.m.p=f.m.p;if(!Array.isArray(o.m.tabs))o.m.tabs=[];if(!o.m.pc||typeof o.m.pc!=='object')o.m.pc={};o.m.pass=+o.m.pass||0;
+ if(!Array.isArray(o.resp)||o.resp.length!==2||o.resp.some(r=>!Array.isArray(r)||r.length!==N))return fresh();
+ if(!Array.isArray(o.seq)||o.seq.length!==2||o.seq.some(x=>!Array.isArray(x)||x.some(y=>!Number.isInteger(y)||y<-4||y>=N)))o.seq=[[],[]];
+ if(o.view==='swipe'&&o.seq[o.person].length<o.pos){o.pos=0;o.seq[o.person]=[];o.resp[o.person]=Array(N).fill(null);}
+ if(!o.duel||typeof o.duel!=='object')o.duel=emptyDuel();CATS.forEach(c=>{if(!Array.isArray(o.duel[c]))o.duel[c]=[null,null];});if(typeof o.duel.pair!=='string')o.duel.pair='';
+ if(o.talk&&(!Array.isArray(o.talk.items)||!o.talk.dec||!Array.isArray(o.talk.veto)))o.talk=null;
+ if(o.board&&!['ids','tw','out','veto'].every(k=>Array.isArray(o.board[k])))o.board=null;
+ if(o.board)['ids','tw','out','veto'].forEach(k=>o.board[k]=o.board[k].filter(x=>cd(x)));
+ if(o.talk)o.talk.items=o.talk.items.filter(x=>cd(x));
+ return o;
+}
+function restore(){const v=S.view;if(v==='swipe'){show('swipe');renderSwipe();}else if(v==='hand')showHand();else if(v==='intake'){show('intake');renderIntake();}else if(v==='res'){show('res');renderRes();}else if(v==='talk'&&S.talk){show('talk');renderTalk();}else if(v==='pass'){show('pass');renderPass();}else if(v==='talk'){show('res');renderRes();}else show('start');}
 function hashCode(){let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}return h&&dec(h)?h:'';}
 function fromHash(h){const d=dec(h);if(!d)return false;wipe();S=fresh();show('start');setMode('join',{code:h,name:d.name});setTimeout(()=>{try{$('#setup').scrollIntoView({block:'center'});}catch(e){}},60);return true;}
 function boot(d){
- fan($('#fan'),['jpa','boa','ina']);
+ fan($('#fan'),['jpa','boa','ina']);probeFotos();
  if(d&&d.view){S=norm(d);restore();return;}
  const h=hashCode(),sv=load();
  if(sv&&sv.view&&sv.view!=='start'&&(!h||sv.invite===h)){S=norm(sv);if(S.view!=='start'){restore();return;}}
