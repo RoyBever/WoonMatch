@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoonMatch prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and warm, a homeware shop you want to linger in
+   IDEA a deck of illustrated style cards from a woonwinkel, swiped like a dating app, ending on a pinned moodboard
+   PICTURE the large illustrated living-room card on top of the deck; in the result the moodboard collage
+   COLOUR white ground, clay field #f2d8cb, ink #1d1a18, tomato #ff5436 for yes, gold #e9a91e for top
+   TYPE Figtree 800 display + Figtree 400/500 text
+   LAYOUT phone: header, deck and buttons in one screen; laptop: deck centred, results in a 1040px grid that stacks below 720px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151312);--ink:light-dark(#1d1a18,#f4eeea);--mut:light-dark(#6d625b,#b5aaa3);--clay:light-dark(#f2d8cb,#3b2721);--pan:light-dark(#faf5f1,#201b19);--line:light-dark(#eadfd7,#3a322d);--card:light-dark(#ffffff,#25201d);--hot:#ff5436;--gold:#e9a91e;--no:light-dark(#2d2926,#e9e1db)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(26px,4.2vw,40px)}
+h3{font-size:21px;letter-spacing:-.01em}
+h4{font-size:16px;letter-spacing:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,4vw);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.02em;background:none;border:0;padding:6px 0;min-height:44px}
+.logo svg{width:30px;height:30px}
+.tag{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.hot{background:var(--hot);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+/* start */
+.hero{background:var(--clay);padding:clamp(26px,4vw,52px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:18px}
+.lead{font-size:17px;max-width:34em}
+.fan{position:relative;height:clamp(210px,30vw,280px);margin-top:6px}
+.fan .fc{position:absolute;bottom:-34px;width:clamp(150px,22vw,200px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:6px solid #fff;background:#fff;box-shadow:0 8px 18px -12px rgba(0,0,0,.45)}
+.fan .fc svg{width:100%;height:100%;display:block}
+.fan .fc:nth-child(1){left:calc(50% - clamp(150px,22vw,200px)*1.25);transform:rotate(-9deg)}
+.fan .fc:nth-child(2){left:calc(50% - clamp(150px,22vw,200px)*.5);bottom:-14px;z-index:2}
+.fan .fc:nth-child(3){left:calc(50% + clamp(150px,22vw,200px)*.25);transform:rotate(8deg)}
+.modes{padding:26px 0 40px}
+.mode-list{display:grid;gap:10px;max-width:620px}
+.mode{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--card)}
+.mode:hover{border-color:var(--ink)}
+.mode .mi{width:48px;height:48px;border-radius:14px;background:var(--clay);display:grid;place-items:center}
+.mode .mi svg{width:26px;height:26px}
+.mode b{display:block;font-size:17px}
+.mode small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.setup{max-width:620px;display:grid;gap:14px;padding:18px;border-radius:18px;background:var(--pan);border:1px solid var(--line)}
+.setup h3{margin-bottom:2px}
+.f{display:grid;gap:6px}
+.f label{font-weight:600;font-size:15px}
+.f input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.err{color:#d23b1f;font-weight:600;font-size:15px}
+.err:empty{display:none}
+.after{margin-top:14px;color:var(--mut);font-size:14px;max-width:620px}
+/* swipe */
+.sw{--dw:min(92vw,400px,calc((100svh - 300px)*.8));display:flex;flex-direction:column;align-items:center;padding:12px 16px 18px}
+.sw-head{width:var(--dw);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.sw-head b{font-size:17px}
+.sw-head span{color:var(--mut);white-space:nowrap}
+.prog{width:var(--dw);height:6px;background:var(--pan);border-radius:6px;margin:8px 0 12px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--hot);border-radius:6px;transition:width .3s}
+.deck{position:relative;width:var(--dw);height:calc(var(--dw)*1.25 + 66px)}
+.card{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:0 10px 22px -16px rgba(0,0,0,.5);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .26s cubic-bezier(.2,.7,.3,1),opacity .26s;cursor:grab;will-change:transform}
+.card:active{cursor:grabbing}
+.card.back{transform:scale(.95) translateY(12px);opacity:.85;pointer-events:none}
+.card .art{flex:1;position:relative;background:#eee}
+.art svg,.tart svg,.mini svg,.mb-hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{height:66px;flex:none;padding:10px 16px;border-top:1px solid var(--line);overflow:hidden}
+.cap b{display:block;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap small{display:block;color:var(--mut);font-size:14px}
+.stamp{position:absolute;top:20px;padding:4px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:24px;opacity:0;pointer-events:none;background:rgba(255,255,255,.9)}
+.stamp.yes{left:18px;color:var(--hot);transform:rotate(-12deg)}
+.stamp.no{right:18px;color:#2d2926;transform:rotate(12deg)}
+.stamp.sup{left:50%;top:38%;transform:translateX(-50%) rotate(-4deg);color:#b07a06}
+.inter{display:grid;place-items:center;text-align:center;padding:28px;background:var(--clay);cursor:default}
+.inter div{display:grid;gap:12px;justify-items:center}
+.inter p{max-width:26em}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin:16px 0 6px}
+.cb{width:62px;height:62px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;transition:transform .12s}
+.cb svg{width:27px;height:27px}
+.cb:active{transform:scale(.92)}
+.cb.undo{width:46px;height:46px}
+.cb.undo svg{width:20px;height:20px}
+.cb.no{color:var(--no)}
+.cb.sup{color:var(--gold)}
+.cb.yes{background:var(--hot);border-color:var(--hot);color:#fff}
+.cb:disabled{opacity:.35;cursor:default}
+.hint{max-width:400px;text-align:center;color:var(--mut);font-size:13px;line-height:1.45}
+/* handover */
+.hand{max-width:560px;margin:0 auto;padding:clamp(30px,6vw,70px) 16px;display:grid;gap:16px;justify-items:start}
+.hand-art{width:100%;height:200px;position:relative}
+/* results */
+.res-top{background:var(--clay);padding:clamp(24px,4vw,44px) 0}
+.res-top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+.res-top .solo{grid-template-columns:minmax(0,1fr)}
+.who{font-weight:600;margin-bottom:8px}
+.res-txt p+p{margin-top:8px}
+.sample{font-size:13px;color:var(--mut);margin-top:10px}
+.ring{position:relative;width:clamp(112px,16vw,150px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;display:block}
+.ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:clamp(30px,4.5vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.ring small{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:4px;padding:4px;margin:22px 0 18px;background:var(--pan);border:1px solid var(--line);border-radius:99px;width:max-content;max-width:100%;overflow-x:auto}
+.tab{border:0;background:none;padding:0 18px;min-height:42px;border-radius:99px;font-weight:600;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.sec{padding:26px 0;border-top:1px solid var(--line)}
+.sec>h3{margin-bottom:12px}
+.sec>p{max-width:46em}
+.mb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;background:var(--clay);padding:clamp(14px,3vw,26px);border-radius:24px;margin-bottom:26px}
+.mb-l,.mb-r{display:grid;gap:16px;align-content:start}
+.mb-hero{margin:0;position:relative;aspect-ratio:4/5;border:7px solid #fff;border-radius:14px;overflow:hidden;background:#fff;transform:rotate(-1.2deg);box-shadow:0 8px 16px -12px rgba(0,0,0,.5)}
+.mb-side{display:grid;gap:14px;align-content:start}
+.mb-card{background:var(--card);border-radius:16px;padding:16px 18px;display:grid;gap:8px}
+.mb-k{font-size:14px;color:var(--mut);font-weight:600}
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--card);border-radius:16px;padding:12px}
+.pc{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.pc i{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid rgba(0,0,0,.08)}
+.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mats figure{margin:0;display:grid;gap:6px;font-size:14px;font-weight:600}
+.mats svg{width:100%;aspect-ratio:1;display:block;border-radius:12px;transform:rotate(1deg)}
+.mats figure:nth-child(2) svg{transform:rotate(-1.5deg)}
+.mb-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.mini{position:relative;aspect-ratio:4/5;border:5px solid #fff;border-radius:12px;overflow:hidden;background:#fff;transform:rotate(1.5deg)}
+.mini:nth-child(2){transform:rotate(-1deg)}
+.mb-list{background:var(--card);border-radius:16px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.mb-list ul{margin:0;padding-left:20px}
+.mb-list li{margin:2px 0}
+.bars{display:grid;gap:10px;max-width:720px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.4em;align-items:center;gap:12px;font-size:15px}
+.track{height:12px;background:var(--pan);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:8px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.6em;align-items:center;gap:12px;font-size:15px}
+.cbar .tr{display:grid;gap:3px}
+.cbar .tr i{display:block;height:8px;border-radius:6px;min-width:3px}
+.cbar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.ba{background:var(--ink)}
+.bb{background:var(--hot)}
+.legend{display:flex;gap:18px;font-size:14px;margin-bottom:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.grp{margin-bottom:18px}
+.grp h4{margin-bottom:4px}
+.grp>p{color:var(--mut);font-size:14px;margin-bottom:10px}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.th{flex:none;width:104px;scroll-snap-align:start;display:grid;gap:4px}
+.tart{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.th span{font-size:13px;line-height:1.3;color:var(--mut)}
+.th em{position:absolute;top:5px;left:5px;z-index:2;font-style:normal;font-size:13px;font-weight:700;background:#fff;color:#1d1a18;border-radius:99px;padding:0 8px}
+.empty{color:var(--mut);font-size:14px}
+.tip{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:760px}
+.tip p+p{margin-top:8px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:12px}
+.prod{border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--card);display:grid;gap:8px;align-content:start}
+.pimg{background:color-mix(in srgb,var(--clay) 60%,var(--pan));border-radius:12px;aspect-ratio:12/7;display:grid;place-items:center;position:relative}
+.pimg svg{width:78%;height:78%}
+.chip{position:absolute;top:8px;left:8px;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--gold);color:#1d1a18}
+.prod small{color:var(--mut);font-size:13px}
+.prod b{font-size:15px;line-height:1.3}
+.prod .pr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.prod .pr span{font-weight:700;white-space:nowrap}
+.prod button{min-height:44px;padding:0 14px;font-size:14px;flex:1 1 100%}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.rate button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.rate button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fb{display:grid;gap:10px;max-width:620px}
+.codebox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--clay);padding:16px 18px;border-radius:18px;margin-top:12px}
+.codebox code{font:800 clamp(20px,4vw,26px)/1.2 Figtree,system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere;flex:1 1 12em}
+.again{padding:10px 0 50px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){
+ .mb{grid-template-columns:minmax(0,1fr)}
+ .mb-l,.mb-r{display:contents}
+ .mb-side{order:2}
+ .mb-list{order:3}
+ .mb-more{order:4}
+ .mb-hero{max-width:420px;width:100%;justify-self:center}
+ .bar,.cbar{grid-template-columns:7.4em minmax(0,1fr) 3.2em;gap:8px;font-size:14px}
+ .cbar{grid-template-columns:7.4em minmax(0,1fr) 5.4em}
+}
+@media(max-width:480px){
+ .res-top .wrap{grid-template-columns:minmax(0,1fr)}
+ .ring{width:112px}
+}
+@media(prefers-reduced-motion:reduce){.card,.toast,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <button class="logo" id="home" aria-label="WoonMatch, naar start"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="16" height="21" rx="4" fill="#f2d8cb" stroke="#1d1a18" stroke-width="1.2" transform="rotate(-10 11 17)"/><rect x="12" y="5" width="16" height="21" rx="4" fill="#ff5436" transform="rotate(8 20 15)"/><path d="M20 12.3c-1.2-1.5-3.6-.7-3.4 1.3.2 1.8 3.4 3.6 3.4 3.6s3.2-1.8 3.4-3.6c.2-2-2.2-2.8-3.4-1.3z" fill="#fff"/></svg>WoonMatch</button>
+ <span class="tag">Prototype</span>
+</header>
+<main>
+<section id="v-start" class="view">
+ <div class="hero">
+  <div class="wrap">
+   <h1>Ontdek samen jullie woonstijl</h1>
+   <p class="lead">Swipe door 24 woonkamers en materialen. Daarna krijgen jullie allebei een eigen moodboard, en één van jullie samen.</p>
+   <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+ </div>
+ <div class="wrap modes">
+  <div class="mode-list" id="modeList">
+   <button class="mode" data-mode="duo"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><path d="M2.8 19c.8-3 3-4.6 5.7-4.6s4.9 1.6 5.7 4.6M12.6 15.2c1-.6 2.1-.8 3.4-.8 2.7 0 4.9 1.6 5.7 4.6"/></svg></span><span><b>Samen op deze telefoon</b><small>Jullie swipen om de beurt en zien daarna elkaars uitslag en jullie gezamenlijke moodboard.</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+   <button class="mode" data-mode="solo"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.9-3.6 3.6-5.6 7-5.6s6.1 2 7 5.6"/></svg></span><span><b>Alleen beginnen</b><small>Doe de stijltest en stuur je partner daarna een code.</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+   <button class="mode" data-mode="join"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17.5 12v3.5M20.5 12v2.5"/></svg></span><span><b>Ik heb een code</b><small>Je partner heeft al geswipet. Vul de code in en swipe zelf.</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <form class="setup" id="setup" hidden novalidate>
+   <h3 id="setupT">Wie doen er mee?</h3>
+   <div class="f" id="fA"><label for="nA">Jouw naam</label><input id="nA" maxlength="14" autocomplete="given-name"></div>
+   <div class="f" id="fB"><label for="nB">Naam van je partner</label><input id="nB" maxlength="14" autocomplete="off"></div>
+   <div class="f" id="fC"><label for="code">Code van je partner</label><input id="code" maxlength="40" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld Sanne-1-2K9ZQ7T4"></div>
+   <p class="err" id="err" role="alert"></p>
+   <div class="row"><button type="button" class="btn ghost" id="back">Terug</button><button class="btn hot" type="submit">Start met swipen</button></div>
+  </form>
+  <p class="after"><button class="link" id="demo" type="button">Bekijk eerst een voorbeelduitslag</button></p>
+ </div>
+</section>
+
+<section id="v-swipe" class="view sw" hidden>
+ <div class="sw-head"><div><b id="who"></b> <span id="round"></span></div><span id="count"></span></div>
+ <div class="prog"><i id="bar"></i></div>
+ <div class="deck" id="deck"></div>
+ <div class="ctrl" id="ctrl">
+  <button class="cb undo" id="bUndo" aria-label="Vorige kaart terug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button class="cb no" id="bNo" aria-label="Niks voor mij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="cb sup" id="bSup" aria-label="Helemaal top"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button>
+  <button class="cb yes" id="bYes" aria-label="Mooi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
+ </div>
+ <p class="hint">Sleep naar rechts als je het mooi vindt en naar links als het niks is. Omhoog of de ster betekent: helemaal top. Met een toetsenbord werken de pijltjestoetsen.</p>
+</section>
+
+<section id="v-hand" class="view" hidden>
+ <div class="hand">
+  <div class="hand-art fan" id="handArt" aria-hidden="true"></div>
+  <h2 id="handT"></h2>
+  <p id="handP"></p>
+  <button class="btn hot" id="handGo"></button>
+ </div>
+</section>
+
+<section id="v-res" class="view" hidden></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+{
+const W=360,H=450,FL=318;
+let UID=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r1=n=>Math.round(n*10)/10;
+function rng(seed){let s=Math.floor(seed)%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647;}
+function sh(hex,a){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);}
+const R=(x,y,w,h,f,rx=0,x2='')=>`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="${f}" ${x2}/>`;
+const E=(cx,cy,rx,ry,f,x2='')=>`<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(rx)}" ry="${r1(ry)}" fill="${f}" ${x2}/>`;
+const C=(cx,cy,r,f,x2='')=>`<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" fill="${f}" ${x2}/>`;
+const P=(d,f,x2='')=>`<path d="${d}" fill="${f}" ${x2}/>`;
+const Ln=(a,b,c,d,s,w=1,x2='')=>`<line x1="${r1(a)}" y1="${r1(b)}" x2="${r1(c)}" y2="${r1(d)}" stroke="${s}" stroke-width="${w}" ${x2}/>`;
+const SHD=(cx,cy,rx,ry=5)=>E(cx,cy,rx,ry,'#000','opacity=".13"');
+const wrap=s=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+
+/* ---------- stijlen ---------- */
+const STY={
+ jp:{name:'Japandi',col:'#a8916f',short:'Rust, natuurlijke materialen en weinig spullen: Japans minimalisme met Scandinavische warmte.',
+  pal:[['#ebe4d8','Rijstpapier'],['#c2a988','Licht eiken'],['#7d8471','Salie'],['#35302b','Houtskool']],
+  mats:['oak','linen','clay'],matN:['Licht eiken','Linnen','Steengoed'],
+  pieces:['Lage bank in linnen','Papieren hanglamp','Lage houten salontafel','Handgemaakte keramiek'],
+  wel:'lege plekken, laag meubilair en gedempte natuurtinten.',niet:'felle kleuren, glans en drukke prints.',tip:'een papieren lamp en wat keramiek',
+  prod:[['sofa','#d8cdbb','Lage driezitsbank, linnen zand','Bank','€€€'],['pend','#f6f1e7','Papieren hanglamp, 60 cm','Verlichting','€'],['table','#4a3a2c','Lage salontafel, gerookt eiken','Tafel','€€'],['vase','#cdbfae','Set van drie keramische vazen','Accessoire','€']],
+  A:{wall:'#ebe4d8',wallF:'slats',slat:'#c9b08e',floor:'#cfb48e',floorP:'planks',win:'#8b6b4a',sofa:'low',sofaC:'#d8cdbb',cush:['#7d8471','#efe9df'],legs:'#6e5238',table:'low',tableC:'#4a3a2c',lamp:'paper',lampC:'#f6f1e7',plant:'pampas',pot:'#d9cfc0',art:'circle',artC:['#f2ede4','#35302b'],rug:'rect',rugC:['#e3d9c8','#cfc2ad'],acc:'stool',accC:'#8b6b4a'},
+  B:{wall:'#d6d8c8',wallF:'plain',floor:'#b89a74',sb:'slat',sbC:'#9a7a58',chair:'low',chairC:'#7d8471',plant:'olive',pot:'#cdbfae',art:'big',artC:['#f2ede4','#35302b'],rug:'jute',rugC:['#d9cbb2','#c2b195']}},
+ sc:{name:'Scandinavisch',col:'#8fa9bf',short:'Licht, praktisch en gezellig: witte muren, licht hout en zachte stoffen.',
+  pal:[['#f5f4f0','Gebroken wit'],['#d9d6cf','Lichtgrijs'],['#e3c79c','Berken'],['#8fa9bf','Duifblauw']],
+  mats:['wool','oak','linen'],matN:['Wol','Licht hout','Katoen'],
+  pieces:['Bank op houten pootjes','Ronde salontafel','Driepoot vloerlamp','Wollen plaid en kussens'],
+  wel:'veel daglicht, lichte kleuren en zachte stoffen.',niet:'donkere muren en zware, gesloten meubels.',tip:'een wollen plaid en een paar posters',
+  prod:[['sofa','#c9ccce','Bank op houten pootjes, lichtgrijs','Bank','€€'],['table','#d9b98c','Ronde salontafel, licht eiken','Tafel','€€'],['lamp','#efe9df','Driepoot vloerlamp met linnen kap','Verlichting','€'],['rug','#2f3a40','Wollen vloerkleed met streep','Vloerkleed','€€']],
+  A:{wall:'#f4f3ef',wallF:'plain',floor:'#e2c9a2',floorP:'planks',win:'#ffffff',sofa:'boxy',sofaC:'#c9ccce',cush:['#8fa9bf','#e8b9a0'],legs:'#c79e6c',table:'round',tableC:'#d9b98c',lamp:'tripod',lampC:'#c79e6c',plant:'fiddle',pot:'#ffffff',art:'gallery',artC:['#8fa9bf','#e8b9a0','#2f3a40','#e3c79c'],rug:'stripe',rugC:['#efece6','#2f3a40'],acc:'basket',accC:'#c9a36d'},
+  B:{wall:'#dfe6e3',sb:'plain',sbC:'#f7f6f2',chair:'boxy',chairC:'#8fa9bf',plant:'monstera'}},
+ in:{name:'Industrieel',col:'#77706a',short:'Stoer en eerlijk: baksteen, beton, zwart staal en leer, zoals in een omgebouwde fabriekshal.',
+  pal:[['#2b2b2d','Zwart staal'],['#9a5b3c','Baksteen'],['#a7a39b','Beton'],['#b06a35','Cognac']],
+  mats:['steel','leather','concrete'],matN:['Zwart staal','Cognac leer','Beton'],
+  pieces:['Leren bank in cognac','Salontafel van staal en hout','Zwarte hanglamp','Stalen wandrek'],
+  wel:'ruwe materialen, zwart metaal en zichtbare constructie.',niet:'pasteltinten en romantische details.',tip:'een zwarte stalen lamp of fotolijst',
+  prod:[['sofa','#a8622f','Chesterfield-bank, cognac leer','Bank','€€€'],['table','#6e4a2e','Salontafel van staal en hout','Tafel','€€'],['pend','#2b2b2d','Zwarte industriële hanglamp','Verlichting','€'],['rug','#8a3b2c','Vintage vloerkleed, roestrood','Vloerkleed','€€']],
+  A:{wall:'#8f5440',wallF:'brick',floor:'#8e8b85',floorP:'concrete',win:'#1f1f21',winShape:'grid',sofa:'leather',sofaC:'#a8622f',cush:['#3a3a3c','#c9c3b6'],legs:'#1f1f21',table:'metal',tableC:'#6e4a2e',lamp:'cage',lampC:'#2b2b2d',plant:'cactus',pot:'#3a3a3c',art:'big',artC:['#e9e5dd','#1f1f21'],rug:'vintage',rugC:['#8a3b2c','#c49a7a'],acc:'stool',accC:'#2b2b2d'},
+  B:{wall:'#6a6865',wallF:'plaster',sb:'metal',sbC:'#2b2b2d',chair:'leather',lamp:'arc',lampC:'#1f1f21',plant:'monstera',pot:'#9a9690'}},
+ or:{name:'Organisch modern',col:'#c9a27a',short:'Zacht en warm minimalisme: ronde vormen, bouclé, travertin en kalkverf.',
+  pal:[['#efe6da','Kalk'],['#d8c3a5','Zand'],['#c7b49a','Travertin'],['#9c6a43','Karamel']],
+  mats:['boucle','travertine','limewash'],matN:['Bouclé','Travertin','Kalkverf'],
+  pieces:['Ronde bouclé bank','Travertin salontafel','Bolvormige lamp','Olijfboom'],
+  wel:'ronde vormen, warme neutrale tinten en tastbare materialen.',niet:'strakke hoeken, koud wit en hoogglans.',tip:'iets ronds in bouclé of een travertin tafeltje',
+  prod:[['sofa','#efe7dc','Bouclé bank met ronde vormen','Bank','€€€'],['table','#d8c6aa','Salontafel van travertin','Tafel','€€€'],['lamp','#f8f3ea','Bolvormige vloerlamp, opaal','Verlichting','€€'],['rug','#e9dcc9','Rond vloerkleed, zand','Vloerkleed','€€']],
+  A:{wall:'#eadfd1',wallF:'arch',archC:'#e0d0bc',floor:'#d6bf9c',floorP:'herring',win:'#cdb79c',winShape:'arch',sofa:'curvy',sofaC:'#f1ebe2',cush:['#c9a27a','#e6d6c2'],legs:'#c9b59a',table:'block',tableC:'#d8c6aa',lamp:'globe',lampC:'#c9b59a',plant:'olive',pot:'#c9b59a',art:'shelf',rug:'round',rugC:['#e9dcc9','#d3bfa3'],acc:'pouf',accC:'#c9a27a'},
+  B:{wall:'#e4d3c1',wallF:'plaster',sb:'plain',sbC:'#c9b29a',chair:'curvy',chairC:'#c9a27a',art:'archmirror',artFrame:'#b08e6a',lamp:'paper',lampC:'#f8f3ea',plant:'pampas'}},
+ bo:{name:'Boho',col:'#c7663f',short:'Vrij, kleurrijk en gelaagd: rotan, planten, prints en spullen met een verhaal.',
+  pal:[['#f3e9dc','Crème'],['#c7663f','Terracotta'],['#d8a23a','Mosterd'],['#5f6e47','Olijf']],
+  mats:['rattan','macrame','terracotta'],matN:['Rotan','Macramé','Terracotta'],
+  pieces:['Rotan daybed','Rotan hanglamp','Macramé wandkleed','Vloerkleed met franjes'],
+  wel:'veel planten, lagen textiel en warme aardetinten.',niet:'strak, kaal en alles in dezelfde kleur.',tip:'een rotan lamp en een paar kussens met print',
+  prod:[['sofa','#efe3cf','Rotan daybed met kussens','Bank','€€'],['pend','#c49a63','Rotan hanglamp, 50 cm','Verlichting','€'],['wall','#efe6d6','Macramé wandkleed','Accessoire','€'],['rug','#c7663f','Vloerkleed met ruitmotief en franjes','Vloerkleed','€€']],
+  A:{wall:'#f1e4d3',wallF:'arch',archC:'#dc9a76',floor:'#c97a55',floorP:'tiles',win:'#a8794a',winShape:'arch',sofa:'daybed',sofaC:'#efe3cf',frame:'#c49a63',cush:['#c7663f','#d8a23a','#5f6e47','#f3e9dc'],legs:'#c49a63',table:'rattan',tableC:'#c49a63',lamp:'rattan',lampC:'#c49a63',plant:'monstera',pot:'#c7663f',art:'macrame',rug:'diamond',rugC:['#efe3cf','#c7663f'],acc:'pouf',accC:'#d8a23a'},
+  B:{wall:'#d9a284',wallF:'plain',floor:'#d8b98e',floorP:'planks',sb:'cane',sbC:'#c49a63',chair:'daybed',art:'gallery',artC:['#5f6e47','#d8a23a','#c7663f','#f3e9dc'],plant:'fiddle',pot:'#efe3cf'}},
+ mc:{name:'Mid-century',col:'#d39b2b',short:'Retro uit de jaren vijftig en zestig: walnoot, schuine pootjes, oker en petrol.',
+  pal:[['#e9dcc6','Zand'],['#6b4428','Walnoot'],['#d39b2b','Oker'],['#2f6466','Petrol']],
+  mats:['walnut','brass','velvet|#2f6466'],matN:['Walnoot','Messing','Petrol stof'],
+  pieces:['Bank op schuine pootjes','Ovale salontafel in walnoot','Booglamp','Dressoir met lamellen'],
+  wel:'organische vormen, warme houtsoorten en één gedurfde kleur.',niet:'zware klassieke meubels en veel krullen.',tip:'een okergeel kussen of een walnoten bijzettafel',
+  prod:[['sofa','#d39b2b','Bank op schuine pootjes, oker','Bank','€€€'],['table','#6b4428','Ovale salontafel, walnoot','Tafel','€€'],['arc','#c9a24b','Booglamp met messing kap','Verlichting','€€'],['rug','#2f6466','Geometrisch vloerkleed','Vloerkleed','€€']],
+  A:{wall:'#e9dcc6',wallF:'slats',slat:'#7a4f30',floor:'#8a5a36',floorP:'herring',win:'#6b4428',sofa:'mid',sofaC:'#d39b2b',cush:['#2f6466','#e9dcc6'],legs:'#4b2f1c',table:'oval',tableC:'#6b4428',lamp:'arc',lampC:'#c9a24b',plant:'fiddle',pot:'#2f6466',art:'shapes',artC:['#f1e7d6','#d39b2b','#2f6466','#c4552e'],rug:'geo',rugC:['#e9dcc6','#2f6466'],acc:'none'},
+  B:{wall:'#2f6466',wallF:'plain',floor:'#a06a3f',sb:'slat',sbC:'#6b4428',chair:'mid',chairC:'#c4552e',lamp:'globe',lampC:'#c9a24b',plant:'monstera',pot:'#e9dcc6'}},
+ la:{name:'Landelijk modern',col:'#7b7f5c',short:'Modern landelijk: ruw eiken, linnen, jute en zwarte accenten, met een boerderijgevoel.',
+  pal:[['#e3ddd2','Greige'],['#b8946a','Ruw eiken'],['#7b7f5c','Olijfgroen'],['#2a2a28','Zwart']],
+  mats:['rawoak','jute','linen'],matN:['Ruw eiken','Jute','Linnen'],
+  pieces:['Linnen hoesbank','Robuuste eiken salontafel','Olijfboom in terracotta','Jute vloerkleed'],
+  wel:'doorleefd hout, linnen, groen en een paar zwarte accenten.',niet:'hoogglans, chroom en veel kleur.',tip:'een robuust stuk eiken of een jute kleed',
+  prod:[['sofa','#ece6da','Linnen hoesbank, gebroken wit','Bank','€€€'],['table','#9a774f','Robuuste eiken salontafel','Tafel','€€'],['plant','#b5653f','Olijfboom in terracotta pot','Plant','€'],['rug','#cdb488','Jute vloerkleed','Vloerkleed','€']],
+  A:{wall:'#e3ddd2',wallF:'beam',beamC:'#8a6b4a',floor:'#b8946a',floorP:'planks',win:'#2a2a28',winShape:'grid',curtain:'#efe9df',sofa:'slip',sofaC:'#ece6da',cush:['#7b7f5c','#c9bca6'],legs:'#8a6b4a',table:'trunk',tableC:'#9a774f',lamp:'tripod',lampC:'#2a2a28',plant:'olive',pot:'#b5653f',art:'mirror',artFrame:'#2a2a28',rug:'jute',rugC:['#cdb488','#b89a6c'],acc:'basket',accC:'#b89a6c'},
+  B:{wall:'#cfd0c0',wallF:'plain',sb:'plain',sbC:'#a07c54',chair:'slip',chairC:'#7b7f5c',lamp:'cage',lampC:'#2a2a28',art:'gallery',artC:['#7b7f5c','#c9bca6','#2a2a28','#b8946a']}},
+ kl:{name:'Modern klassiek',col:'#4f7a63',short:'Klassieke details in een frisse jas: lijstwerk, fluweel, marmer en messing.',
+  pal:[['#e8e0d6','Kalkwit'],['#2f4a3c','Flessengroen'],['#b8954a','Messing'],['#d7a08a','Oudroze']],
+  mats:['velvet','brass','marble'],matN:['Fluweel','Messing','Marmer'],
+  pieces:['Fluwelen bank','Marmeren salontafel','Messing vloerlamp','Spiegel met boog'],
+  wel:'lijstwerk, een visgraatvloer en diepe kleuren met messing.',niet:'ruw hout, beton en rommelige mixen.',tip:'een fluwelen kussen of een messing lamp',
+  prod:[['sofa','#2f4a3c','Fluwelen bank, flessengroen','Bank','€€€'],['table','#f1ede7','Marmeren salontafel, messing voet','Tafel','€€'],['lamp','#b8954a','Messing vloerlamp met glazen bol','Verlichting','€€'],['mirror','#b8954a','Spiegel met boog en messing lijst','Accessoire','€']],
+  A:{wall:'#e6ddd2',wallF:'panel',floor:'#b98a5c',floorP:'herring',win:'#f3efe8',curtain:'#d7a08a',sofa:'velvet',sofaC:'#2f4a3c',cush:['#d7a08a','#b8954a'],legs:'#b8954a',table:'marble',tableC:'#f1ede7',lamp:'globe',lampC:'#b8954a',plant:'fiddle',pot:'#f1ede7',art:'classic',rug:'persian',rugC:['#8a3b3b','#e3cfb5'],acc:'none'},
+  B:{wall:'#2f4a3c',wallF:'panel',sb:'panel',sbC:'#efe8de',chair:'velvet',chairC:'#d7a08a',art:'archmirror',artFrame:'#b8954a',plant:'olive',pot:'#efe8de'}}
+};
+const KEYS=Object.keys(STY);
+const DETAILS=[
+ {id:'d1',title:'Licht eiken, linnen en rijstpapier',mats:['oak','linen','paper'],names:['Licht eiken','Linnen','Rijstpapier'],pal:['#ebe4d8','#c2a988','#7d8471','#35302b'],bg:'#f6f2ea',w:{jp:1,sc:.5,la:.3}},
+ {id:'d2',title:'Zwart staal, cognac leer en beton',mats:['steel','leather','concrete'],names:['Zwart staal','Cognac leer','Beton'],pal:['#2b2b2d','#b06a35','#a7a39b','#9a5b3c'],bg:'#e9e6e1',w:{in:1,mc:.2}},
+ {id:'d3',title:'Bouclé, travertin en kalkverf',mats:['boucle','travertine','limewash'],names:['Bouclé','Travertin','Kalkverf'],pal:['#efe6da','#d8c3a5','#c7b49a','#9c6a43'],bg:'#f3ece3',w:{or:1,jp:.3,kl:.2}},
+ {id:'d4',title:'Rotan, macramé en terracotta',mats:['rattan','macrame','terracotta'],names:['Rotan','Macramé','Terracotta'],pal:['#f3e9dc','#c7663f','#d8a23a','#5f6e47'],bg:'#f6ebdd',w:{bo:1,or:.2,la:.2}},
+ {id:'d5',title:'Walnoot, messing en petrol',mats:['walnut','brass','velvet|#2f6466'],names:['Walnoot','Messing','Petrol'],pal:['#e9dcc6','#6b4428','#d39b2b','#2f6466'],bg:'#efe6d8',w:{mc:1,kl:.3}},
+ {id:'d6',title:'Fluweel, marmer en messing',mats:['velvet','marble','brass'],names:['Fluweel','Marmer','Messing'],pal:['#e8e0d6','#2f4a3c','#b8954a','#d7a08a'],bg:'#eee8e1',w:{kl:1,mc:.2}},
+ {id:'d7',title:'Wol, wit en duifblauw',mats:['wool','paint|#f7f6f2','paint|#8fa9bf'],names:['Wol','Wit','Duifblauw'],pal:['#f5f4f0','#d9d6cf','#e3c79c','#8fa9bf'],bg:'#eef1f2',w:{sc:1,jp:.2}},
+ {id:'d8',title:'Ruw eiken, jute en olijfgroen',mats:['rawoak','jute','paint|#7b7f5c'],names:['Ruw eiken','Jute','Olijfgroen'],pal:['#e3ddd2','#b8946a','#7b7f5c','#2a2a28'],bg:'#efede6',w:{la:1,bo:.2,jp:.2}}
+];
+const CARDS=[];
+KEYS.forEach(k=>{CARDS.push({id:k+'a',kind:'s',st:k,v:'A',w:{[k]:1}});CARDS.push({id:k+'b',kind:'s',st:k,v:'B',w:{[k]:1}});});
+DETAILS.forEach(d=>CARDS.push(Object.assign({kind:'d'},d)));
+const N=CARDS.length,NS=KEYS.length*2;
+const ORDER=(()=>{const r=rng(20261201);const sh2=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};return sh2([...Array(NS).keys()]).concat(sh2([...Array(N-NS).keys()].map(i=>i+NS)));})();
+
+/* ---------- tekenen: kamer ---------- */
+function wallG(p,u,B){
+ let s=R(0,0,W,FL,p.wall);const d=sh(p.wall,-.08),l=sh(p.wall,.12),f=p.wallF;
+ if(f==='slats'){const x0=B?150:28,x1=B?344:250;s+=R(x0-5,22,x1-x0+10,FL-28,sh(p.slat,-.3),3);for(let x=x0;x<x1;x+=12)s+=R(x,26,7,FL-34,p.slat,1)+R(x,26,2,FL-34,sh(p.slat,.18));}
+ else if(f==='brick'){const m=sh(p.wall,.22),rr=rng(7);let t='',ln='';for(let y=0,i=0;y<FL;y+=14,i++){ln+=`M0 ${y}H${W}`;for(let x=(i%2)*16;x<W;x+=32){ln+=`M${x} ${y}v14`;if(rr()<.2)t+=R(x+1,y+1,30,12,sh(p.wall,(rr()-.5)*.3));}}s+=t+P(ln,'none',`stroke="${m}" stroke-width="1.6"`);}
+ else if(f==='panel'){const st=`stroke="${d}" stroke-width="2.2"`,sl=`stroke="${l}" stroke-width="1.4"`;s+=R(0,204,W,6,l)+R(0,210,W,2,d);for(const x of[14,132,250]){s+=R(x,32,98,160,'none',2,st)+R(x+2,34,98,160,'none',2,sl)+R(x,226,98,76,'none',2,st)+R(x+2,228,98,76,'none',2,sl);}}
+ else if(f==='arch'){const x0=B?160:36,x1=B?336:244,top=58,r=(x1-x0)/2;s+=P(`M${x0} ${FL-7}V${top+r}A${r} ${r} 0 0 1 ${x1} ${top+r}V${FL-7}Z`,p.archC);}
+ else if(f==='beam'){s+=R(0,0,W,20,p.beamC)+R(0,20,W,5,sh(p.beamC,-.3))+R(0,3,W,2,sh(p.beamC,.15));}
+ else if(f==='plaster'){const rr=rng(31);for(let i=0;i<12;i++)s+=E(rr()*W,rr()*FL,40+rr()*70,20+rr()*40,rr()<.5?d:l,'opacity=".35"');}
+ return s;
+}
+function winG(p,u,B){
+ const x=B?26:230,w=B?102:98,y=44,h=218,fc=p.win,t=7,shape=p.winShape||'rect',r=w/2;
+ const ix=x+t,iw=w-2*t,iy=y+t,ih=h-2*t,ir=iw/2;
+ const outer=shape==='arch'?`M${x} ${y+h}V${y+r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h}Z`:`M${x} ${y}H${x+w}V${y+h}H${x}Z`;
+ const inner=shape==='arch'?`M${ix} ${iy+ih}V${y+r}A${ir} ${ir} 0 0 1 ${ix+iw} ${y+r}V${iy+ih}Z`:`M${ix} ${iy}H${ix+iw}V${iy+ih}H${ix}Z`;
+ let s='';
+ if(p.curtain){const cx=B?x+w+4:x-30;s+=Ln(x-36,y-12,x+w+36,y-12,'#2b2b2b',2.5)+R(cx,y-12,26,h+44,p.curtain,4);for(let k=1;k<4;k++)s+=Ln(cx+k*6.5,y-6,cx+k*6.5,y+h+28,sh(p.curtain,-.1),1.2);}
+ s+=P(outer,fc)+`<clipPath id="${u}w"><path d="${inner}"/></clipPath><g clip-path="url(#${u}w)">${P(inner,`url(#${u}sky)`)}${E(ix+iw*.3,iy+ih-14,30,24,'#9db58e','opacity=".6"')}${E(ix+iw*.8,iy+ih-6,34,20,'#87a37a','opacity=".6"')}${Ln(ix+10,iy+ih*.55,ix+iw*.55,iy+18,'#fff',4,'opacity=".45"')}</g>`;
+ const bar=(a,b,c,d)=>R(a,b,c,d,fc);
+ if(shape==='grid'){for(let i=1;i<3;i++)s+=bar(ix+iw*i/3-1.5,iy,3,ih);for(let j=1;j<4;j++)s+=bar(ix,iy+ih*j/4-1.5,iw,3);}
+ else if(shape==='arch'){s+=bar(x+w/2-2,y+r-ir+2,4,ih)+bar(ix,y+r-2,iw,4);}
+ else{s+=bar(x+w/2-2.5,iy,5,ih)+bar(ix,iy+ih*.38,iw,5);}
+ s+=R(x-7,y+h,w+14,7,sh(p.wall,-.2),2);
+ return s;
+}
+function floorG(p){
+ let s=R(0,FL,W,H-FL,p.floor);const d=sh(p.floor,-.14),rr=rng(11),t=p.floorP;
+ if(t==='planks'){const ys=[FL,FL+13,FL+28,FL+46,FL+67,FL+92,FL+121,FL+154];let ln='';for(let i=1;i<ys.length;i++){ln+=`M0 ${ys[i]}H${W}`;for(let x=rr()*120;x<W;x+=110+rr()*60)ln+=`M${r1(x)} ${ys[i-1]}V${ys[i]}`;}s+=P(ln,'none',`stroke="${d}" stroke-width="1.2"`);}
+ else if(t==='herring'){let ln='';for(let y=FL+6;y<H;y+=15){ln+=`M-10 ${y}`;for(let x=-10;x<W+16;x+=16)ln+=`l8 7l8 -7`;ln+=`M-2 ${y+7}V${y}`;}s+=P(ln,'none',`stroke="${d}" stroke-width="1.1"`);}
+ else if(t==='concrete'){for(let i=0;i<80;i++)s+=C(rr()*W,FL+rr()*(H-FL),rr()*1.5+.4,rr()<.5?d:sh(p.floor,.16));s+=Ln(0,FL+64,W,FL+64,d,.8)+Ln(150,FL+64,120,H,d,.8);}
+ else if(t==='tiles'){for(let y=FL;y<H;y+=22)for(let x=(y/22%2)*15-15;x<W;x+=30)if(rr()<.3)s+=R(x,y,30,22,sh(p.floor,(rr()-.5)*.18));let ln='';for(let y=FL+22;y<H;y+=22)ln+=`M0 ${y}H${W}`;for(let x=0;x<W;x+=30)ln+=`M${x} ${FL}V${H}`;s+=P(ln,'none',`stroke="${sh(p.floor,.22)}" stroke-width="1.6"`);}
+ return s+R(0,FL,W,10,'#000','0','opacity=".06"');
+}
+function rugG(p,cx,cy,w,h){
+ const[c0,c1]=p.rugC,x=cx-w/2,y=cy-h/2;let s='';
+ switch(p.rug){
+  case'round':s=E(cx,cy,w/2.6,h/2,c0)+E(cx,cy,w/2.6-10,h/2-6,'none',`stroke="${c1}" stroke-width="2"`);break;
+  case'jute':s=E(cx,cy,w/2.4,h/2,c0);for(let i=1;i<5;i++)s+=E(cx,cy,w/2.4-i*13,h/2-i*5.5,'none',`stroke="${c1}" stroke-width="2.5"`);break;
+  case'stripe':s=R(x,y,w,h,c0,3);for(let i=0;i<3;i++)s+=R(x,y+10+i*14,w,4,c1);break;
+  case'diamond':s=R(x,y,w,h,c0,2);for(let i=0;i<9;i++){const dx=x+22+i*(w-44)/8;s+=P(`M${r1(dx)} ${cy-14}l11 14l-11 14l-11-14z`,c1);}s+=R(x+6,y+5,w-12,3,c1)+R(x+6,y+h-8,w-12,3,c1);for(let yy=y+3;yy<y+h;yy+=5)s+=Ln(x-7,yy,x,yy,c0,1.5)+Ln(x+w,yy,x+w+7,yy,c0,1.5);break;
+  case'persian':s=R(x,y,w,h,c0,2)+R(x+6,y+5,w-12,h-10,'none',2,`stroke="${c1}" stroke-width="4"`)+P(`M${cx-46} ${cy}l46-17l46 17l-46 17z`,c1)+P(`M${cx-22} ${cy}l22-8l22 8l-22 8z`,c0)+C(x+24,cy,6,c1)+C(x+w-24,cy,6,c1);break;
+  case'geo':s=R(x,y,w,h,c0,3);for(let i=0;i<6;i++){const gx=x+26+i*(w-52)/5;s+=i%2?C(gx,cy,11,c1):P(`M${r1(gx-12)} ${cy+10}a12 12 0 0 1 24 0z`,c1);}s+=R(x+8,y+6,w-16,3,c1)+R(x+8,y+h-9,w-16,3,c1);break;
+  case'vintage':s=R(x,y,w,h,c0,2)+E(cx,cy,w/3,h/2.6,sh(c0,.18),'opacity=".55"')+R(x+7,y+6,w-14,h-12,'none',2,`stroke="${c1}" stroke-width="2.5"`)+P(`M${cx-30} ${cy}l30-12l30 12l-30 12z`,c1,'opacity=".8"');break;
+  default:s=R(x,y,w,h,c0,4)+R(x+8,y+7,w-16,h-14,'none',3,`stroke="${c1}" stroke-width="2"`);
+ }
+ return s;
+}
+function pillows(type,x,w,cy,cs){
+ if(!cs||!cs.length)return'';const n=w<140?1:(type==='daybed'?4:2);let s='';
+ for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);const cx=x+30+t*(w-60),col=cs[i%cs.length],rot=i%2?7:-8;
+  s+=`<g transform="rotate(${rot} ${r1(cx)} ${r1(cy)})">${R(cx-18,cy-15,36,30,col,8)}${R(cx-13,cy-11,26,3,sh(col,.2),1.5)}${type==='daybed'&&i%2?Ln(cx-14,cy+2,cx+14,cy+2,sh(col,.35),2)+Ln(cx-14,cy+8,cx+14,cy+8,sh(col,.35),2):''}</g>`;}
+ return s;
+}
+function sofaG(type,c,p,x,w,base,u){
+ const legs=p.legs||'#5a4a3a';let s='',pc=base-60;
+ switch(type){
+  case'low':{s+=SHD(x+w/2,base,w/2+8);s+=R(x-6,base-10,w+12,10,legs,2)+R(x-6,base-10,w+12,2,sh(legs,.2));s+=R(x+2,base-68,w-4,40,sh(c,-.07),9);s+=R(x-2,base-36,w+4,26,c,7)+R(x+14,base-36,w-28,3,sh(c,.15),1.5);s+=R(x-6,base-50,14,40,sh(c,.03),5)+R(x+w-8,base-50,14,40,sh(c,.03),5);pc=base-50;break;}
+  case'curvy':{s+=SHD(x+w/2,base,w/2+6);s+=R(x+24,base-9,w-48,9,legs,3);const cid=`${u}cv${x}`;s+=`<clipPath id="${cid}"><rect x="${x}" y="${base-106}" width="${w}" height="98" rx="46"/></clipPath>`;s+=R(x,base-106,w,98,sh(c,-.07),46);s+=R(x+14,base-48,w-28,40,c,20)+R(x+34,base-46,w-68,4,sh(c,.15),2);const rr=rng(w*7+x);let d='';for(let i=0;i<w*1.6;i++){const px=x+6+rr()*(w-12),py=base-100+rr()*88;d+=`M${r1(px-1.6)} ${r1(py)}a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0`;}s+=`<g clip-path="url(#${cid})">${P(d,'none',`stroke="${sh(c,-.16)}" stroke-width=".9" opacity=".75"`)}</g>`;pc=base-62;break;}
+  case'leather':{const y0=base-10;s+=SHD(x+w/2,base,w/2+8);s+=C(x+10,base-5,5,legs)+C(x+w-10,base-5,5,legs);s+=R(x+4,y0-82,w-8,54,sh(c,-.1),6);for(let r=0;r<3;r++)for(let cx=x+22+(r%2)*9;cx<x+w-18;cx+=18)s+=C(cx,y0-72+r*14,1.7,sh(c,-.38));s+=R(x,y0-30,w,30,c,4)+R(x+12,y0-28,w-24,3,sh(c,.28),1.5);s+=R(x-6,y0-58,24,58,sh(c,.03),5)+E(x+6,y0-58,13,8,sh(c,.14))+R(x+w-18,y0-58,24,58,sh(c,.03),5)+E(x+w-6,y0-58,13,8,sh(c,.14));pc=y0-46;break;}
+  case'mid':{const lh=22,y0=base-lh;s+=SHD(x+w/2,base,w/2+2,4);const lg=(a,dir)=>P(`M${a} ${y0}h6L${a+4.5+dir*6} ${base}h-3z`,legs);s+=lg(x+10,-1)+lg(x+w-16,1);const hw=w/2-10;s+=R(x+8,y0-72,hw,50,sh(c,-.08),6)+R(x+w/2+2,y0-72,hw,50,sh(c,-.08),6);for(const bx of[x+8+hw/2,x+w/2+2+hw/2])for(const by of[y0-58,y0-42])s+=C(bx-9,by,1.9,sh(c,-.35))+C(bx+9,by,1.9,sh(c,-.35));s+=R(x,y0-24,w,24,c,4)+R(x+10,y0-24,w-20,3,sh(c,.18),1.5);s+=R(x-6,y0-38,9,38,legs,3)+R(x+w-3,y0-38,9,38,legs,3);pc=y0-40;break;}
+  case'slip':{s+=SHD(x+w/2,base,w/2+8);s+=R(x+6,base-98,w-12,56,sh(c,-.06),12);s+=R(x,base-50,w,50,c,6);for(let px=x+10;px<x+w-6;px+=14)s+=Ln(px,base-14,px+2,base-1,sh(c,-.12),1.2);s+=R(x+10,base-50,w-20,4,sh(c,.12),2);s+=R(x-9,base-74,26,74,sh(c,.03),13)+R(x+w-17,base-74,26,74,sh(c,.03),13);s+=P(`M${x+30} ${base-30}q10 6 20 0`,'none',`stroke="${sh(c,-.12)}" stroke-width="1.2"`);pc=base-64;break;}
+  case'daybed':{const fr=p.frame||'#c49a63',cid=`${u}cn${x}`;s+=SHD(x+w/2,base,w/2+6);s+=`<defs><pattern id="${cid}" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${sh(fr,.3)}"/><path d="M0 0L9 9M9 0L0 9" stroke="${sh(fr,-.15)}" stroke-width="1.3"/><circle cx="4.5" cy="4.5" r="1.6" fill="${sh(fr,-.45)}"/></pattern></defs>`;s+=R(x+4,base-92,w-8,46,`url(#${cid})`);s+=R(x-4,base-98,8,98,fr,3)+R(x+w-4,base-98,8,98,fr,3)+R(x-4,base-100,w+8,7,fr,3);s+=R(x+2,base-30,w-4,10,fr,2)+R(x+6,base-20,5,20,fr)+R(x+w-11,base-20,5,20,fr);s+=R(x+3,base-50,w-6,22,c,7)+R(x+12,base-50,w-24,3,sh(c,.15),1.5);pc=base-58;break;}
+  case'velvet':{const y0=base-12;s+=SHD(x+w/2,base,w/2+4);s+=P(`M${x+12} ${y0}l-3 12h3l5-12z`,legs)+P(`M${x+w-12} ${y0}l3 12h-3l-5-12z`,legs);s+=R(x+4,y0-88,w-8,62,sh(c,-.08),28);for(let cx=x+20;cx<x+w-14;cx+=15)s+=Ln(cx,y0-80,cx,y0-30,sh(c,-.28),1.4);s+=R(x+20,y0-84,w-40,4,sh(c,.2),2,'opacity=".6"');s+=R(x,y0-32,w,32,c,10)+R(x+14,y0-31,w-28,4,sh(c,.22),2);s+=R(x-4,y0-62,24,62,sh(c,.05),12)+R(x+w-20,y0-62,24,62,sh(c,.05),12);pc=y0-48;break;}
+  default:{const lh=14,y0=base-lh;s+=SHD(x+w/2,base,w/2+4);s+=R(x+12,y0-2,5,lh+2,legs)+R(x+w-17,y0-2,5,lh+2,legs);s+=R(x+6,y0-84,w-12,58,sh(c,-.07),9);s+=R(x,y0-32,w,32,c,6)+R(x+16,y0-32,w-32,4,sh(c,.14),2);if(w>150)s+=Ln(x+w/2,y0-31,x+w/2,y0-2,sh(c,-.18),1.4);s+=R(x-3,y0-60,21,60,sh(c,.04),7)+R(x+w-18,y0-60,21,60,sh(c,.04),7)+R(x-3,y0-60,21,4,sh(c,.2),2)+R(x+w-18,y0-60,21,4,sh(c,.2),2);pc=y0-48;}
+ }
+ return s+pillows(type,x,w,pc,p.cush);
+}
+function tableG(type,c,cx,base,sc,u){
+ let s=SHD(cx,base,58,4);
+ switch(type){
+  case'low':s+=R(cx-72,base-24,144,8,c,2)+R(cx-72,base-24,144,2,sh(c,.2))+R(cx-64,base-16,8,16,sh(c,-.2))+R(cx+56,base-16,8,16,sh(c,-.2))+R(cx-44,base-30,36,6,'#d9cfc0',1)+R(cx-41,base-36,30,6,'#7d8471',1)+P(`M${cx+26} ${base-24}c-9 0-10-16-4-22h8c6 6 5 22-4 22z`,'#e8e1d5');break;
+  case'round':s+=Ln(cx,base-38,cx-26,base,sh(c,-.25),3)+Ln(cx,base-38,cx+26,base,sh(c,-.25),3)+Ln(cx,base-38,cx,base,sh(c,-.3),3)+E(cx,base-39,52,9,sh(c,-.12))+E(cx,base-42,52,8,c)+C(cx+18,base-52,8,'#e9e4da')+R(cx+17,base-68,2,12,'#7a8f6a');break;
+  case'block':{s+=R(cx-56,base-40,112,40,c,5)+R(cx-56,base-40,112,4,sh(c,.15),2);const rr=rng(3);for(let i=0;i<22;i++)s+=E(cx-50+rr()*100,base-34+rr()*30,2+rr()*4,.9,sh(c,-.2));s+=C(cx+24,base-50,10,'#c9a27a')+R(cx-30,base-46,30,6,'#efe6da',1);break;}
+  case'metal':{const k='#1f1f21';s+=R(cx-66,base-36,132,8,c,1)+R(cx-64,base-28,4,28,k)+R(cx+60,base-28,4,28,k)+R(cx-64,base-10,128,3,k)+R(cx-40,base-15,40,5,'#c9c3b6')+R(cx+20,base-46,26,10,'#3a3a3c',1);break;}
+  case'rattan':{const id=`${u}rt${cx}`;s+=`<defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${c}"/><path d="M0 8L8 0M-2 2L2 -2M6 10L10 6" stroke="${sh(c,-.25)}" stroke-width="1.6"/></pattern></defs>`+R(cx-42,base-40,84,40,`url(#${id})`,6)+E(cx,base-40,42,7,sh(c,.15))+C(cx-10,base-50,8,'#5f6e47')+R(cx+6,base-52,22,8,'#efe3cf',2);break;}
+  case'trunk':s+=R(cx-64,base-36,128,36,c,3)+R(cx-64,base-36,128,4,sh(c,.15),2)+P(`M${cx-50} ${base-22}c30-6 60 6 100-2`,'none',`stroke="${sh(c,-.22)}" stroke-width="1.5"`)+P(`M${cx-40} ${base-10}c30-6 50 4 80-1`,'none',`stroke="${sh(c,-.22)}" stroke-width="1.2"`)+C(cx+30,base-48,10,'#7b7f5c')+R(cx-30,base-44,34,8,'#c9bca6',2);break;
+  case'marble':s+=P(`M${cx-6} ${base-44}h12l8 44h-28z`,'#b8954a')+E(cx,base-46,48,9,sh(c,-.1))+E(cx,base-48,48,8,c)+P(`M${cx-30} ${base-50}q14 4 22 0t24 1`,'none','stroke="#bdb6ad" stroke-width="1"')+C(cx+16,base-56,6,'#d7a08a');break;
+  case'oval':s+=Ln(cx-38,base-32,cx-48,base,sh(c,-.2),4)+Ln(cx+38,base-32,cx+48,base,sh(c,-.2),4)+Ln(cx-20,base-32,cx-24,base-4,sh(c,-.3),3)+Ln(cx+20,base-32,cx+24,base-4,sh(c,-.3),3)+E(cx,base-34,62,9,sh(c,-.12))+E(cx,base-36,62,8,c)+C(cx-14,base-44,7,'#d39b2b')+R(cx+8,base-44,26,6,'#2f6466',1);break;
+ }
+ return sc===1?s:`<g transform="translate(${cx} ${base}) scale(${sc}) translate(${-cx} ${-base})">${s}</g>`;
+}
+const PEND={paper:1,cage:1,rattan:1};
+function lampG(p,x,base){
+ const c=p.lampC,t=p.lamp,glow=(cx,cy,r)=>E(cx,cy,r,r*.9,'#fff2cf','opacity=".35"');let s='';
+ switch(t){
+  case'paper':s+=Ln(x,0,x,40,'#6b625b',1.2)+glow(x,74,52)+E(x,74,32,35,c)+[-20,-8,4,16].map(dy=>{const ww=Math.sqrt(1-(dy/35)**2)*32;return Ln(x-ww,74+dy,x+ww,74+dy,sh(c,-.12),1);}).join('')+R(x-6,38,12,4,'#c9b08e',1);break;
+  case'cage':s+=Ln(x,0,x,62,'#2b2b2d',1.5)+glow(x,104,40)+P(`M${x-26} 94Q${x} 54 ${x+26} 94Z`,c)+C(x,102,8,'#ffe6a3')+[-14,0,14].map(d=>Ln(x+d*.9,94,x+d*.6,116,c,1.5)).join('')+Ln(x-17,116,x+17,116,c,1.5);break;
+  case'rattan':s+=Ln(x,0,x,50,'#6b4e2e',1.4)+glow(x,124,50)+P(`M${x-48} 112Q${x} 26 ${x+48} 112Z`,c)+[...Array(7)].map((_,i)=>Ln(x,60,x-38+i*12.7,110,sh(c,-.22),1.1)).join('')+[78,94,106].map(y=>{const ww=48*Math.min(1,(y-52)/60);return P(`M${r1(x-ww)} ${y}Q${x} ${y+5} ${r1(x+ww)} ${y}`,'none',`stroke="${sh(c,-.22)}" stroke-width="1.1"`);}).join('')+C(x,114,6,'#ffe6a3');break;
+  case'tripod':{const top=base-150,sc=p.shade||'#f1ebe0';s+=glow(x,top+20,46)+Ln(x,top+30,x-22,base,c,2.5)+Ln(x,top+30,x+22,base,c,2.5)+Ln(x,top+30,x+3,base,sh(c,-.2),2.5)+P(`M${x-26} ${top}h52l9 38h-70z`,sc)+R(x-26,top,52,3,sh(sc,.2));break;}
+  case'arc':{const top=base-180;s+=E(x,base-3,16,5,c)+P(`M${x} ${base-4}V${top+40}Q${x} ${top} ${x-60} ${top+4}T${x-112} ${top+34}`,'none',`stroke="${c}" stroke-width="3"`)+glow(x-112,top+56,40)+P(`M${x-132} ${top+50}a20 18 0 0 1 40 0z`,c);break;}
+  case'globe':{const top=base-160;s+=E(x,base-3,14,4,c)+R(x-1.5,top+18,3,base-top-20,c)+glow(x,top,36)+C(x,top,19,'#f8f3ea')+C(x-6,top-6,6,'#ffffff','opacity=".7"')+R(x-5,top+16,10,5,c,1);break;}
+ }
+ return s;
+}
+function potG(x,base,pot,h=40){return SHD(x,base,22,3)+P(`M${x-19} ${base-h}h38l-5 ${h}h-28z`,pot)+R(x-21,base-h-5,42,6,sh(pot,-.1),2)+R(x-14,base-h+4,4,h-8,sh(pot,.2),2);}
+function plantG(type,x,base,pot){
+ const rr=rng(x*13+base),g1='#3f6b46',g2='#5a8a5b',g3='#2f5636';let s='';
+ switch(type){
+  case'monstera':{const cy=base-112,lv=[[-34,-30,-30],[30,-40,25],[-8,-64,-5],[36,-6,40],[-40,6,-50],[6,-22,10]];s+=SHD(x,base,24,3);for(const[dx,dy]of lv)s+=Ln(x,base-40,x+dx*.8,cy+dy+12,g3,2);for(const[dx,dy,rot]of lv){const lx=x+dx,ly=cy+dy;s+=`<g transform="rotate(${rot} ${lx} ${ly})">${E(lx,ly,24,17,rr()<.5?g1:g2)}${Ln(lx-22,ly,lx+20,ly,g3,1.2)}${Ln(lx-8,ly-15,lx-6,ly-6,'#ffffff',2,'opacity=".35"')}${Ln(lx+6,ly+15,lx+5,ly+6,'#ffffff',2,'opacity=".35"')}</g>`;}s+=potG(x,base,pot);break;}
+  case'olive':{s+=SHD(x,base,24,3)+P(`M${x} ${base-44}C${x-8} ${base-90} ${x+10} ${base-120} ${x+2} ${base-168}`,'none','stroke="#7a5c3e" stroke-width="4"')+P(`M${x+4} ${base-120}q16-10 20-30`,'none','stroke="#7a5c3e" stroke-width="2.5"');const cols=['#8a9a6a','#a3b083','#6f7f55'];for(let i=0;i<80;i++){const lx=x+(rr()-.5)*84,ly=base-170+(rr()-.5)*78,a=Math.round(rr()*180);s+=E(lx,ly,6,2.2,cols[i%3],`transform="rotate(${a} ${r1(lx)} ${r1(ly)})"`);}s+=potG(x,base,pot);break;}
+  case'pampas':{s+=SHD(x,base,18,3);const tips=[[-44,-196],[-12,-226],[22,-214],[44,-182]];for(const[dx,dy]of tips){s+=P(`M${x} ${base-70}Q${x+dx*.3} ${base+dy*.6} ${x+dx} ${base+dy}`,'none','stroke="#b9a07a" stroke-width="1.5"');const ang=Math.atan2(dy+70,dx)*180/Math.PI+90;s+=E(x+dx,base+dy+18,8,26,'#ecdfc6',`transform="rotate(${r1(ang)} ${x+dx} ${base+dy+18})"`)+E(x+dx,base+dy+22,4,18,'#e2d0b0',`transform="rotate(${r1(ang)} ${x+dx} ${base+dy+22})"`);}s+=E(x,base-30,19,30,pot)+R(x-7,base-72,14,16,pot,3)+R(x-10,base-50,4,28,sh(pot,.2),2);break;}
+  case'fiddle':{s+=SHD(x,base,24,3)+Ln(x,base-44,x+2,base-206,'#5b4a35',3);for(let i=0;i<10;i++){const y=base-62-i*15,sd=i%2?1:-1,lx=x+sd*16;s+=E(lx,y,17,12,i%3?g1:g2,`transform="rotate(${sd*28} ${lx} ${y})"`)+Ln(lx-sd*12,y+4,lx+sd*12,y-4,g3,1);}s+=E(x+1,base-212,12,16,g2);s+=potG(x,base,pot);break;}
+  case'cactus':{const g='#5c7f55';s+=SHD(x,base,24,3)+R(x-11,base-176,22,140,g,11)+R(x-34,base-136,11,44,g,5.5)+R(x-34,base-102,26,11,g,5.5)+R(x+22,base-150,11,40,g,5.5)+R(x+8,base-120,25,11,g,5.5);for(const dx of[-5,0,5])s+=Ln(x+dx,base-170,x+dx,base-44,sh(g,-.2),1);s+=potG(x,base,pot);break;}
+ }
+ return s;
+}
+function artG(type,cx,cy,p,u){
+ const a=p.artC||['#f2ede4','#35302b','#c9a27a','#2f6466'];let s='';
+ switch(type){
+  case'circle':s+=R(cx-36,cy-46,72,92,'#3a322b',1)+R(cx-32,cy-42,64,84,a[0])+P(`M${cx+16} ${cy-12}A20 20 0 1 0 ${cx+19} ${cy+6}`,'none',`stroke="${a[1]}" stroke-width="5" stroke-linecap="round"`);break;
+  case'big':s+=R(cx-58,cy-40,116,80,'#1f1f21',1)+R(cx-54,cy-36,108,72,a[0])+P(`M${cx-40} ${cy+18}C${cx-20} ${cy-30} ${cx+6} ${cy+30} ${cx+40} ${cy-16}`,'none',`stroke="${a[1]}" stroke-width="7" stroke-linecap="round"`)+C(cx+26,cy+12,8,a[1]);break;
+  case'gallery':[[-48,-30,40,52],[0,-40,46,34],[2,0,30,40],[38,-12,32,44]].forEach(([dx,dy,w,h],i)=>{const x=cx+dx-10,y=cy+dy,col=a[i%a.length];s+=R(x,y,w,h,'#2b2622',1)+R(x+3,y+3,w-6,h-6,'#f7f4ee')+(i%2?C(x+w/2,y+h/2,Math.min(w,h)/4,col):R(x+8,y+h/2-4,w-16,(h-6)/3,col));});break;
+  case'mirror':s+=C(cx,cy,40,p.artFrame||'#2a2a28')+C(cx,cy,35,`url(#${u}sky)`)+Ln(cx-14,cy-12,cx+6,cy-28,'#fff',3,'opacity=".6"');break;
+  case'archmirror':s+=P(`M${cx-34} ${cy+56}V${cy-20}a34 34 0 0 1 68 0V${cy+56}z`,p.artFrame||'#b8954a')+P(`M${cx-29} ${cy+51}V${cy-20}a29 29 0 0 1 58 0V${cy+51}z`,`url(#${u}sky)`)+Ln(cx-14,cy-4,cx+6,cy-28,'#fff',3,'opacity=".6"');break;
+  case'macrame':{const c='#f6eedf';s+=Ln(cx-46,cy-48,cx+46,cy-48,'#8a6a45',4);for(let i=0;i<9;i++){const x=cx-36+i*9;s+=Ln(x,cy-48,x,cy+30+Math.abs(4-i)*-4+14,c,2.4);}for(let r=0;r<4;r++)for(let i=0;i<8-r;i++){const x=cx-31.5+r*4.5+i*9,y=cy-30+r*14;s+=P(`M${r1(x-4)} ${y}l4-5l4 5l-4 5z`,sh(c,-.08));}break;}
+  case'shapes':s+=R(cx-50,cy-40,100,80,'#4b2f1c',1)+R(cx-46,cy-36,92,72,a[0])+P(`M${cx-30} ${cy+20}a22 22 0 0 1 44 0z`,a[1])+C(cx+20,cy-12,13,a[2])+R(cx-34,cy-24,26,8,a[3])+Ln(cx-40,cy+24,cx+40,cy+24,'#4b2f1c',2);break;
+  case'classic':{const g='#b8954a',fr=(x,y,w,h)=>R(x,y,w,h,g,1)+R(x+4,y+4,w-8,h-8,'#d9cdb8')+P(`M${x+4} ${y+h-4}V${r1(y+h*.62)}Q${r1(x+w*.4)} ${r1(y+h*.38)} ${x+w-4} ${r1(y+h*.6)}V${y+h-4}z`,'#8aa08a')+C(x+w*.7,y+h*.3,4,'#f1e4c6');s+=fr(cx-62,cy-34,62,48)+fr(cx+8,cy-46,46,62)+fr(cx-52,cy+22,40,28);break;}
+  case'shelf':s+=R(cx-62,cy+26,124,6,'#9c7a58',1)+P(`M${cx-44} ${cy+26}c-8-14-6-30 4-36h8c10 6 12 22 4 36z`,'#c9a27a')+E(cx-6,cy+19,15,8,'#f3ece2')+R(cx+20,cy-6,8,32,'#d8c3a5',2)+R(cx+30,cy+2,8,24,'#9c6a43',2)+C(cx+50,cy+18,8,'#7d8471');break;
+ }
+ return s;
+}
+function accG(t,x,base,c){
+ if(!t||t==='none')return'';let s=SHD(x,base,26,3);
+ if(t==='pouf'){s+=R(x-26,base-30,52,30,c,13);for(let i=-18;i<=18;i+=6)s+=Ln(x+i,base-27,x+i,base-3,sh(c,-.15),1.2);}
+ else if(t==='basket'){s+=R(x-16,base-50,30,22,'#e8ddcc',4)+P(`M${x-22} ${base-36}h44l-4 36h-36z`,c);for(let i=0;i<5;i++)s+=Ln(x-21,base-30+i*7,x+21,base-30+i*7,sh(c,-.2),1.2);}
+ else if(t==='stool'){s+=Ln(x-12,base-36,x-17,base,c,3)+Ln(x+12,base-36,x+17,base,c,3)+Ln(x,base-36,x,base,sh(c,-.2),3)+R(x-19,base-42,38,7,c,2)+R(x-11,base-49,22,7,'#e8e1d5',1);}
+ return s;
+}
+function sideG(p,x,w,base,u){
+ const c=p.sbC||'#a07c54',t=p.sb||'plain',h=62,y=base-12-h,leg=t==='metal'?'#1f1f21':sh(c,-.25);let s=SHD(x+w/2,base,w/2+4,4);
+ s+=R(x+8,base-12,5,12,leg)+R(x+w-13,base-12,5,12,leg)+R(x,y,w,h,c,3)+R(x,y,w,3,sh(c,.18),1.5);
+ const dw=(w-12)/3;
+ for(let i=0;i<3;i++){const dx=x+6+i*dw;
+  if(t==='slat'){for(let k=dx+3;k<dx+dw-3;k+=5)s+=R(k,y+7,2.4,h-14,sh(c,-.18));}
+  else if(t==='cane'){const id=`${u}sb${i}`;s+=`<defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${sh(c,.32)}"/><path d="M0 0L8 8M8 0L0 8" stroke="${sh(c,-.1)}" stroke-width="1.2"/><circle cx="4" cy="4" r="1.4" fill="${sh(c,-.4)}"/></pattern></defs>`+R(dx+3,y+7,dw-6,h-14,`url(#${id})`,2);}
+  else if(t==='metal'){s+=R(dx+3,y+7,dw-6,h-14,'#3a3a3c',1);for(let k=0;k<5;k++)s+=Ln(dx+3,y+10+k*10,dx+dw-3,y+10+k*10,'#58585d',1);}
+  else if(t==='panel'){s+=R(dx+5,y+9,dw-10,h-18,'none',2,`stroke="${sh(c,-.14)}" stroke-width="1.5"`)+C(dx+dw-10,y+h/2,2.2,'#b8954a');}
+  else{s+=Ln(dx+dw,y+6,dx+dw,y+h-6,sh(c,-.15),1.2)+R(dx+dw/2-8,y+10,16,2.5,sh(c,-.3),1);}
+ }
+ s+=P(`M${x+30} ${y}c-10-4-12-30 0-38h8c12 8 10 34 0 38z`,p.vase||'#e8e1d5')+R(x+w-70,y-6,40,6,'#c9bca6',1)+R(x+w-66,y-12,34,6,'#7d8471',1)+C(x+w-20,y-8,9,p.bowl||'#c9a27a');
+ return s;
+}
+function drawScene(p,u){
+ const B=p.layout==='B';
+ let s=`<defs><linearGradient id="${u}lt" x1="${B?0:1}" y1="0" x2="${B?1:0}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="${u}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd8e6"/><stop offset="1" stop-color="#f4efe4"/></linearGradient></defs>`;
+ s+=wallG(p,u,B)+winG(p,u,B)+R(0,0,W,FL,`url(#${u}lt)`)+R(0,FL-7,W,7,sh(p.wall,-.14))+floorG(p);
+ if(B){
+  s+=artG(p.art,245,160,p,u)+rugG(p,195,404,300,52)+sideG(p,150,190,FL+14,u);
+  if(PEND[p.lamp])s+=lampG(p,118,0);else s+=lampG(p,142,384);
+  s+=sofaG(p.chair||p.sofa,p.chairC||p.sofaC,p,22,112,386,u)+tableG(p.table,p.tableC,214,430,.72,u)+plantG(p.plant,328,416,p.pot);
+ }else{
+  s+=artG(p.art,122,150,p,u)+rugG(p,170,398,310,56);
+  if(!PEND[p.lamp])s+=lampG(p,284,352);
+  s+=sofaG(p.sofa,p.sofaC,p,26,214,350,u)+plantG(p.plant,322,358,p.pot)+tableG(p.table,p.tableC,150,412,1,u);
+  if(PEND[p.lamp])s+=lampG(p,205,0);
+  s+=accG(p.acc,302,436,p.accC);
+ }
+ return wrap(s);
+}
+
+/* ---------- tekenen: materialen ---------- */
+const MAT={oak:'#d9b98d',walnut:'#6b4428',rawoak:'#b38d5f',steel:'#2b2b2d',leather:'#a8622f',concrete:'#a9a6a0',linen:'#e7dfd1',boucle:'#f1ece4',travertine:'#e3d3bb',limewash:'#e6d8c7',rattan:'#caa06a',macrame:'#e8dcc6',terracotta:'#c9734e',velvet:'#2f4a3c',brass:'#c9a24b',marble:'#f2efea',wool:'#ecebe7',paper:'#f3ecdf',jute:'#c7a876',clay:'#cdbfae',paint:'#ffffff'};
+function matG(k,x,y,w,h,u){
+ const[key,col]=k.split('|'),b=col||MAT[key],rr=rng((x+7)*(y+3)+key.length*97),d=sh(b,-.15),l=sh(b,.14);let s=R(x,y,w,h,b);
+ switch(key){
+  case'oak':case'walnut':case'rawoak':{const n=Math.round(h/9),st=key==='walnut'?l:d;let p='';for(let i=0;i<n;i++){const yy=y+i*h/n+rr()*4;p+=`M${x} ${r1(yy)}C${r1(x+w*.3)} ${r1(yy-5+rr()*10)} ${r1(x+w*.6)} ${r1(yy-5+rr()*10)} ${x+w} ${r1(yy)}`;}s+=P(p,'none',`stroke="${st}" stroke-width="${key==='rawoak'?1.8:1.1}" opacity=".7"`)+E(x+w*.62,y+h*.4,9,4,'none',`stroke="${st}" stroke-width="1.4"`);if(key==='rawoak')s+=E(x+w*.25,y+h*.7,6,3,sh(b,-.3));break;}
+  case'steel':s+=`<defs><linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`+R(x,y,w,h,`url(#${u}g)`)+C(x+12,y+12,3,'#5a5a60')+C(x+w-12,y+12,3,'#5a5a60');break;
+  case'leather':s+=`<defs><radialGradient id="${u}g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="${sh(b,-.14)}"/></radialGradient></defs>`+R(x,y,w,h,`url(#${u}g)`)+R(x+8,y+8,w-16,h-16,'none',8,`stroke="${sh(b,.32)}" stroke-width="1.5" stroke-dasharray="5 4"`);break;
+  case'concrete':case'clay':for(let i=0;i<w*h/90;i++)s+=C(x+rr()*w,y+rr()*h,rr()*1.4+.3,rr()<.6?d:l);break;
+  case'linen':{let p='';for(let i=y;i<y+h;i+=3)p+=`M${x} ${i}H${x+w}`;for(let i=x;i<x+w;i+=3)p+=`M${i} ${y}V${y+h}`;s+=P(p,'none',`stroke="${d}" stroke-width=".5" opacity=".4"`);break;}
+  case'wool':{let p='';for(let yy=y+4;yy<y+h;yy+=8)for(let xx=x;xx<x+w;xx+=8)p+=`M${xx} ${yy}l4 5l4-5`;s+=P(p,'none',`stroke="${d}" stroke-width="1"`);break;}
+  case'boucle':{let p='';for(let i=0;i<w*h/30;i++){const px=x+rr()*w,py=y+rr()*h,r=1.4+rr();p+=`M${r1(px-r)} ${r1(py)}a${r1(r)} ${r1(r)} 0 1 0 ${r1(2*r)} 0a${r1(r)} ${r1(r)} 0 1 0 ${r1(-2*r)} 0`;}s+=P(p,'none',`stroke="${d}" stroke-width=".9"`);break;}
+  case'travertine':{let p='';for(let yy=y+10;yy<y+h;yy+=14)p+=`M${x} ${yy+rr()*3}H${x+w}`;s+=P(p,'none',`stroke="${d}" stroke-width=".6" opacity=".7"`);for(let i=0;i<w*h/700;i++)s+=E(x+rr()*w,y+rr()*h,2+rr()*6,1,sh(b,-.22));break;}
+  case'limewash':for(let i=0;i<14;i++)s+=E(x+rr()*w,y+rr()*h,20+rr()*40,12+rr()*30,rr()<.5?d:l,'opacity=".35"');break;
+  case'rattan':s+=`<defs><pattern id="${u}p" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10M5 0V10M0 5H10" stroke="${sh(b,-.22)}" stroke-width="1.6"/><circle cx="5" cy="5" r="2" fill="${sh(b,-.5)}"/></pattern></defs>`+R(x,y,w,h,`url(#${u}p)`);break;
+  case'macrame':{const c2=sh(b,-.12);for(let xx=x+5;xx<x+w;xx+=10)s+=Ln(xx,y,xx,y+h,c2,3);for(let yy=y+14;yy<y+h;yy+=22)for(let xx=x+10;xx<x+w;xx+=20)s+=P(`M${xx-6} ${yy}l6-7l6 7l-6 7z`,sh(b,.12),`stroke="${c2}" stroke-width="1"`);break;}
+  case'terracotta':{for(let yy=y;yy<y+h;yy+=36)for(let xx=x;xx<x+w;xx+=36)if(rr()<.4)s+=R(xx,yy,36,36,sh(b,(rr()-.5)*.2));let p='';for(let yy=y+36;yy<y+h;yy+=36)p+=`M${x} ${yy}H${x+w}`;for(let xx=x+36;xx<x+w;xx+=36)p+=`M${xx} ${y}V${y+h}`;s+=P(p,'none',`stroke="${sh(b,.3)}" stroke-width="2.5"`);break;}
+  case'velvet':s+=`<defs><radialGradient id="${u}g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="${sh(b,.25)}"/><stop offset="1" stop-color="${sh(b,-.2)}"/></radialGradient></defs>`+R(x,y,w,h,`url(#${u}g)`);for(let xx=x+12;xx<x+w;xx+=16)s+=Ln(xx,y,xx,y+h,sh(b,-.3),1,'opacity=".4"');break;
+  case'brass':s+=`<defs><linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7631"/><stop offset=".5" stop-color="#f0d68e"/><stop offset="1" stop-color="#a8823a"/></linearGradient></defs>`+R(x,y,w,h,`url(#${u}g)`);for(let yy=y+4;yy<y+h;yy+=5)s+=Ln(x,yy,x+w,yy,'#fff',.5,'opacity=".15"');break;
+  case'marble':for(let i=0;i<5;i++){const yy=y+rr()*h;s+=P(`M${x} ${r1(yy)}C${r1(x+w*.3)} ${r1(yy-30+rr()*60)} ${r1(x+w*.6)} ${r1(yy-30+rr()*60)} ${x+w} ${r1(yy+rr()*40-20)}`,'none',`stroke="#b9b4ab" stroke-width="${i%2?.6:1.3}"`);}break;
+  case'paper':{let p='';for(let i=0;i<w*h/220;i++){const px=x+rr()*w,py=y+rr()*h;p+=`M${r1(px)} ${r1(py)}q${r1(rr()*10)} ${r1(rr()*6-3)} ${r1(8+rr()*10)} ${r1(rr()*4-2)}`;}s+=P(p,'none',`stroke="${d}" stroke-width=".6" opacity=".7"`);break;}
+  case'jute':{let p='';for(let yy=y+3;yy<y+h;yy+=7)p+=`M${x} ${yy}H${x+w}`;for(let xx=x+3;xx<x+w;xx+=7)p+=`M${xx} ${y}V${y+h}`;s+=P(p,'none',`stroke="${d}" stroke-width="2.6" opacity=".55"`);break;}
+  case'paint':for(let i=0;i<6;i++)s+=R(x-10+rr()*w*.6,y+rr()*h,w*.7,10+rr()*16,rr()<.5?'#fff':'#000',5,'opacity=".05"');break;
+ }
+ return `<clipPath id="${u}c"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/></clipPath><g clip-path="url(#${u}c)">${s}</g>`;
+}
+function drawDetail(d,u){
+ let s=R(0,0,W,H,d.bg||'#f4efe7');
+ [[22,26,176,232,-2],[208,26,132,110,2],[208,148,132,110,-1]].forEach(([x,y,w,h,rot],i)=>{s+=`<g transform="rotate(${rot} ${x+w/2} ${y+h/2})">${R(x+5,y+6,w,h,'#000',12,'opacity=".08"')}${matG(d.mats[i],x,y,w,h,u+'m'+i)}</g>`;});
+ d.pal.forEach((c,i)=>{s+=C(74+i*58,334,30,c,'stroke="#fff" stroke-width="4"');});
+ return wrap(s);
+}
+const sceneP=c=>Object.assign({},STY[c.st].A,c.v==='B'?STY[c.st].B:{},{layout:c.v});
+const art=ci=>{const c=CARDS[ci],u='u'+(++UID);return c.kind==='s'?drawScene(sceneP(c),u):drawDetail(c,u);};
+const matSvg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${matG(k,0,0,100,100,'m'+(++UID))}</svg>`;
+function prodIcon(t,c){
+ const d=sh(c,-.18);let s='';
+ switch(t){
+  case'sofa':s=R(20,16,80,24,d,7)+R(14,34,92,22,c,6)+R(8,26,16,30,sh(c,.05),6)+R(96,26,16,30,sh(c,.05),6)+R(20,56,4,8,'#5a4a3a')+R(96,56,4,8,'#5a4a3a');break;
+  case'table':s=R(22,34,4,28,d)+R(94,34,4,28,d)+E(60,34,44,8,c)+E(60,32,44,7,sh(c,.1));break;
+  case'lamp':s=P('M44 12h32l8 22H36z',c)+R(58,34,4,26,'#5a4a3a')+E(60,62,14,4,'#5a4a3a');break;
+  case'pend':s=Ln(60,0,60,14,'#777',1.5)+P('M28 46Q60 2 92 46Z',c)+E(60,48,8,4,'#ffe6a3');break;
+  case'arc':s=P('M86 64V24Q86 6 60 8T30 26','none',`stroke="#333" stroke-width="2.5"`)+P('M18 34a12 11 0 0 1 24 0z',c)+E(86,64,10,3,'#333');break;
+  case'rug':s=R(16,24,88,38,c,4)+R(22,29,76,28,'none',2,`stroke="${sh(c,.35)}" stroke-width="2"`);break;
+  case'vase':s=P('M50 64c-12-6-12-30 2-40V14h16v10c14 10 14 34 2 40z',c)+P('M30 64c-8-5-8-20 1-26V30h10v8c9 6 9 21 1 26z',d);break;
+  case'plant':s=E(48,26,10,18,'#5a8a5b','transform="rotate(-25 48 26)"')+E(70,24,10,18,'#3f6b46','transform="rotate(22 70 24)"')+E(60,18,8,16,'#6f7f55')+P('M42 44h36l-5 20H47z',c);break;
+  case'mirror':s=P('M42 66V30a18 18 0 0136 0v36z',c)+P('M46 62V30a14 14 0 0128 0v32z','#dfe8ea');break;
+  case'wall':s=Ln(34,10,86,10,'#8a6a45',3);for(let i=0;i<7;i++)s+=Ln(40+i*7,10,40+i*7,58-Math.abs(3-i)*5,sh(c,-.12),3);break;
+ }
+ return `<svg viewBox="0 0 120 70" aria-hidden="true">${s}</svg>`;
+}
+
+/* ---------- scores ---------- */
+const val=v=>v===2?2:v===1?1:-.5;
+function prof(r){const sc={};KEYS.forEach(k=>sc[k]=0);CARDS.forEach((c,i)=>{if(r[i]==null)return;for(const k in c.w)sc[k]+=c.w[k]*val(r[i]);});let t=0;KEYS.forEach(k=>{sc[k]=Math.max(0,sc[k]);t+=sc[k];});const p={};KEYS.forEach(k=>p[k]=t?sc[k]/t:0);return p;}
+const tops=p=>KEYS.slice().sort((a,b)=>p[b]-p[a]);
+const pct=v=>Math.round(v*100);
+function title(p){const[a,b]=tops(p);if(!p[a])return'Nog geen duidelijke stijl';return p[b]>=p[a]*.6?`${STY[a].name} met een vleug ${STY[b].name}`:STY[a].name;}
+function shared(pa,pb){const c={};let t=0;KEYS.forEach(k=>{c[k]=Math.sqrt(pa[k]*pb[k]);t+=c[k];});if(t<.05){KEYS.forEach(k=>c[k]=(pa[k]+pb[k])/2);t=KEYS.reduce((s,k)=>s+c[k],0);}KEYS.forEach(k=>c[k]=t?c[k]/t:0);return c;}
+function match(ra,rb,pa,pb){let ag=0;for(let i=0;i<N;i++)if((ra[i]>=1)===(rb[i]>=1))ag++;const ov=KEYS.reduce((s,k)=>s+Math.min(pa[k],pb[k]),0);return{score:Math.round(100*(.5*ag/N+.5*ov)),ag};}
+const mLabel=s=>s>=80?'Stijlzielen':s>=60?'Een goede match':s>=40?'Een mooie mix':'Tegenpolen, en dat kan prima';
+function liked(r){const sup=[],lik=[];ORDER.forEach(i=>{if(r[i]===2)sup.push(i);else if(r[i]===1)lik.push(i);});const all=sup.concat(lik);return all.filter(i=>CARDS[i].kind==='s').concat(all.filter(i=>CARDS[i].kind==='d'));}
+function enc(name,r){let n=0n;for(let i=N-1;i>=0;i--)n=n*3n+BigInt(r[i]||0);return`${String(name).replace(/[^A-Za-zÀ-ÿ]/g,'')||'Partner'}-1-${n.toString(36).toUpperCase()}`;}
+function dec(code){const m=String(code).trim().replace(/\s+/g,'').match(/^([A-Za-zÀ-ÿ]{1,20})-1-([0-9A-Za-z]{1,16})$/);if(!m)return null;let n=0n;for(const ch of m[2].toLowerCase()){const v=parseInt(ch,36);if(isNaN(v))return null;n=n*36n+BigInt(v);}const r=[];for(let i=0;i<N;i++){r.push(Number(n%3n));n/=3n;}if(n!==0n)return null;return{name:m[1].slice(0,14),r};}
+
+/* ---------- app ---------- */
+let S=null,busy=false,homeArm=0;
+const fresh=()=>({view:'start',mode:null,names:['',''],resp:[Array(N).fill(null),Array(N).fill(null)],person:0,pos:0,inter:false,tab:'samen',rating:0,note:'',demo:false});
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600);}
+function show(v){S.view=v;for(const id of['start','swipe','hand','res'])$('#v-'+id).hidden=id!==v;window.scrollTo(0,0);}
+function fan(el,ids){el.innerHTML=ids.map(id=>`<div class="fc">${art(CARDS.findIndex(c=>c.id===id))}</div>`).join('');}
+const clean=n=>String(n||'').replace(/[^A-Za-zÀ-ÿ' -]/g,'').trim().slice(0,14);
+
+function setMode(m){S.mode=m;$('#modeList').hidden=true;$('#setup').hidden=false;$('#err').textContent='';
+ $('#fB').hidden=m!=='duo';$('#fC').hidden=m!=='join';
+ $('#setupT').textContent=m==='duo'?'Wie doen er mee?':m==='solo'?'Hoe heet je?':'Vul de code van je partner in';
+ $('#nA').focus();}
+function goStart(){S=fresh();$('#setup').hidden=true;$('#modeList').hidden=false;$('#code').value='';$('#err').textContent='';show('start');}
+function startSwipe(){S.pos=0;S.inter=false;show('swipe');renderSwipe();}
+
+const PROMPTS=['Zou je hier willen wonen?','Hoe voelt deze kamer?','Thuiskomen in deze ruimte?','Past dit bij jullie?'];
+function cardHTML(ci,back){const c=CARDS[ci];const cap=c.kind==='s'?`<b>Woonkamer</b><small>${PROMPTS[ci%PROMPTS.length]}</small>`:`<b>${esc(c.title)}</b><small>Materialen en kleuren</small>`;
+ return`<div class="card ${back?'back':'front'}" data-ci="${ci}"><div class="art">${art(ci)}</div><div class="cap">${cap}</div>${back?'':'<span class="stamp yes">Mooi</span><span class="stamp no">Niks</span><span class="stamp sup">Top</span>'}</div>`;}
+function ctrlOn(on){for(const id of['bNo','bSup','bYes'])$('#'+id).disabled=!on;}
+function renderSwipe(){
+ const p=S.person;$('#who').textContent=S.names[p]||'Jij';
+ $('#round').textContent=S.pos<NS||(S.pos===NS&&!S.inter)?'· ronde 1, sfeer':'· ronde 2, details';
+ $('#count').textContent=`${Math.min(S.pos+1,N)} van ${N}`;
+ $('#bar').style.width=(S.pos/N*100)+'%';$('#bUndo').disabled=S.pos===0;
+ const deck=$('#deck');
+ if(S.pos===NS&&!S.inter){deck.innerHTML=`<div class="card inter"><div><p class="mb-k">Ronde 2 van 2</p><h3>Nu de details</h3><p>Acht kaarten met materialen en kleuren. Daarmee wordt het moodboard concreter.</p><button class="btn hot" id="interGo" type="button">Verder</button></div></div>`;$('#interGo').onclick=()=>{S.inter=true;renderSwipe();};ctrlOn(false);return;}
+ ctrlOn(true);
+ const a=ORDER[S.pos],b=ORDER[S.pos+1],showB=b!==undefined&&S.pos+1!==NS;
+ deck.innerHTML=(showB?cardHTML(b,true):'')+cardHTML(a,false);
+ bindDrag(deck.querySelector('.card.front'));
+}
+function stamps(el,dx,dy){const q=(s,v)=>{const n=el.querySelector('.stamp.'+s);if(n)n.style.opacity=Math.max(0,Math.min(1,v));};q('yes',dx/90);q('no',-dx/90);q('sup',Math.abs(dx)<60?-dy/100:0);}
+function bindDrag(el){
+ if(!el)return;let sx=0,sy=0,dx=0,dy=0,on=false;
+ el.addEventListener('pointerdown',e=>{if(busy)return;on=true;sx=e.clientX;sy=e.clientY;dx=dy=0;try{el.setPointerCapture(e.pointerId);}catch(_){}el.style.transition='none';});
+ el.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/16}deg)`;stamps(el,dx,dy);});
+ const end=()=>{if(!on)return;on=false;el.style.transition='';if(dx>90)decide(1);else if(dx<-90)decide(0);else if(dy<-100)decide(2);else{el.style.transform='';stamps(el,0,0);}};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+function decide(v){
+ if(busy||S.view!=='swipe')return;
+ if(S.pos===NS&&!S.inter){S.inter=true;renderSwipe();return;}
+ const el=$('#deck .card.front');if(!el)return;busy=true;
+ S.resp[S.person][ORDER[S.pos]]=v;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ stamps(el,v===1?120:v===0?-120:0,v===2?-140:0);
+ el.style.transform=v===2?'translate(0,-130%)':`translate(${v?150:-150}%,30px) rotate(${v?18:-18}deg)`;el.style.opacity='0';
+ setTimeout(()=>{busy=false;S.pos++;if(S.pos>=N)personDone();else renderSwipe();},rm?10:230);
+}
+function undo(){if(busy||S.pos===0||S.view!=='swipe')return;if(S.pos===NS)S.inter=false;S.pos--;S.resp[S.person][ORDER[S.pos]]=null;renderSwipe();}
+function personDone(){if(S.mode==='duo'&&S.person===0){S.person=1;S.pos=0;S.inter=false;showHand();}else{S.tab='samen';show('res');renderRes();}}
+function showHand(){const[a,b]=S.names;fan($('#handArt'),['sca','mcb','orb']);$('#handT').textContent=`Klaar, ${a}!`;$('#handP').textContent=`Geef de telefoon aan ${b}. Niet meekijken: ${b} swipet dezelfde ${N} kaarten. Daarna zien jullie samen de uitslag.`;$('#handGo').textContent=`${b}, start maar`;show('hand');}
+
+/* ---------- resultaat ---------- */
+const ring=sc=>{const c=2*Math.PI*44;return`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="9"/><circle cx="50" cy="50" r="44" fill="none" style="stroke:var(--hot)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${r1(c*sc/100)} ${r1(c)}" transform="rotate(-90 50 50)"/></svg>`;};
+function moodboard(p,lk,label){
+ const t=tops(p),k1=t[0],st=STY[k1];
+ const sf=k=>lk.find(i=>CARDS[i].kind==='s'&&(!k||CARDS[i].st===k));const hero=sf(k1)??sf(t[1])??sf()??CARDS.findIndex(c=>c.st===k1);
+ const more=lk.filter(i=>i!==hero).slice(0,2);
+ if(more.length<2)more.push(...[CARDS.findIndex(c=>c.id===k1+'b'),CARDS.findIndex(c=>c.id===t[1]+'a')].filter(i=>i!==hero&&!more.includes(i)).slice(0,2-more.length));
+ return`<div class="mb">
+ <div class="mb-l"><figure class="mb-hero">${art(hero)}</figure>
+ <div class="mb-more">${more.map(i=>`<div class="mini">${art(i)}</div>`).join('')}</div></div>
+ <div class="mb-r"><div class="mb-side">
+  <div class="mb-card"><p class="mb-k">${esc(label)}</p><h3>${esc(title(p))}</h3><p>${st.short}</p></div>
+  <div class="pal">${st.pal.map(([c,n])=>`<div class="pc"><i style="background:${c}"></i><span>${n}</span></div>`).join('')}</div>
+  <div class="mats">${st.mats.map((m,i)=>`<figure>${matSvg(m)}<figcaption>${st.matN[i]}</figcaption></figure>`).join('')}</div>
+ </div>
+ <div class="mb-list"><h4>Sleutelstukken</h4><ul>${st.pieces.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Wel:</b> ${st.wel}</p><p><b>Liever niet:</b> ${st.niet}</p></div></div>
+</div>`;}
+function bars(p){const mx=Math.max(...KEYS.map(k=>p[k]))||1;return`<div class="bars">${tops(p).map(k=>`<div class="bar"><span>${STY[k].name}</span><div class="track"><i style="width:${Math.round(p[k]/mx*100)}%;background:${STY[k].col}"></i></div><b>${pct(p[k])}%</b></div>`).join('')}</div>`;}
+function cbars(pa,pb,A,B){const mx=Math.max(...KEYS.map(k=>Math.max(pa[k],pb[k])))||1,w=v=>Math.round(v/mx*100);const sum={};KEYS.forEach(k=>sum[k]=pa[k]+pb[k]);return`<div class="legend"><span><i class="ba"></i>${esc(A)}</span><span><i class="bb"></i>${esc(B)}</span></div><div class="bars">${tops(sum).map(k=>`<div class="cbar"><span>${STY[k].name}</span><div class="tr"><i class="ba" style="width:${w(pa[k])}%"></i><i class="bb" style="width:${w(pb[k])}%"></i></div><b>${pct(pa[k])}% / ${pct(pb[k])}%</b></div>`).join('')}</div>`;}
+const thLabel=i=>{const c=CARDS[i];return c.kind==='s'?STY[c.st].name:c.names.join(', ');};
+function thumbs(list,tagFn){if(!list.length)return'<p class="empty">Geen kaarten in deze groep.</p>';return`<div class="thumbs">${list.map(i=>`<div class="th"><div class="tart">${tagFn?tagFn(i):''}${art(i)}</div><span>${esc(thLabel(i))}</span></div>`).join('')}</div>`;}
+function compromise(pa,pb,ps){
+ const a=tops(pa)[0],b=tops(pb)[0],s=tops(ps)[0],[A,B]=S.names.map(esc);
+ if(!pa[a]||!pb[b])return'Swipe wat meer kaarten naar rechts voor een duidelijk advies.';
+ if(a===b)return`Jullie zijn het eens: ${STY[a].name} is jullie basis. Kies de grote stukken, zoals de bank, de vloer en de muurkleur, samen in deze stijl. Vul aan met ${STY[tops(ps)[1]].tip}.`;
+ const ex=[];if(a!==s)ex.push(`${A} brengt ${STY[a].name} in met ${STY[a].tip}`);if(b!==s)ex.push(`${B} brengt ${STY[b].name} in met ${STY[b].tip}`);
+ return`Gebruik ${STY[s].name} als basis voor de grote stukken: de bank, de vloer en de muurkleur. ${ex.join(', en ')}. Zo herkennen jullie je allebei in de kamer, zonder dat het rommelig wordt.`;
+}
+function shop(p,sponsor){const[k1,k2]=tops(p);const items=STY[k1].prod.slice(0,3).concat(p[k2]?[STY[k2].prod[0]]:[STY[k1].prod[3]]);
+ return`<div class="shop">${items.map(([t,c,n,cat,pr],i)=>`<div class="prod"><div class="pimg">${sponsor&&i===1?'<span class="chip">Gesponsord</span>':''}${prodIcon(t,c)}</div><small>${cat}</small><b>${n}</b><div class="pr"><span title="Prijsklasse">${pr}</span><button class="btn ghost partner" type="button">Bekijk bij partner</button></div></div>`).join('')}</div><p class="note">Voorbeeldproducten, nog niet van echte winkels. ${sponsor?'Gesponsorde producten tonen we alleen als ze bij jullie moodboard passen.':''}</p>`;}
+function feedback(){return`<section class="sec"><h3>Klopt deze uitslag?</h3><div class="fb"><p>Geef een cijfer van 1 tot 5 en kopieer de uitslag. Die kun je in WhatsApp of een mail plakken.</p><div class="rate" role="group" aria-label="Cijfer">${[1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" aria-pressed="${S.rating===n}">${n}</button>`).join('')}</div><label for="note" class="mb-k">Wat viel je op? (mag leeg blijven)</label><textarea id="note" rows="3">${esc(S.note)}</textarea><div class="row"><button class="btn" type="button" id="copyRes">Kopieer uitslag</button></div><textarea id="fallback" rows="8" readonly hidden></textarea></div></section>`;}
+function summary(){
+ const[A,B]=S.names,pa=prof(S.resp[0]),lines=['WoonMatch-uitslag (prototype)'];
+ const fmt=p=>tops(p).slice(0,3).filter(k=>p[k]).map(k=>`${STY[k].name} ${pct(p[k])}%`).join(', ');
+ if(S.mode==='solo'){lines.push(`${A}: ${title(pa)}`,`Verdeling: ${fmt(pa)}`);}
+ else{const pb=prof(S.resp[1]),ps=shared(pa,pb),m=match(S.resp[0],S.resp[1],pa,pb);lines.push(`${A} en ${B}: ${m.score}% stijlmatch`,`Samen: ${title(ps)}`,`${A}: ${fmt(pa)}`,`${B}: ${fmt(pb)}`,`Eens bij ${m.ag} van de ${N} kaarten`);}
+ lines.push(`Klopt de uitslag (1-5): ${S.rating||'-'}`);if(S.note.trim())lines.push(`Opmerking: ${S.note.trim()}`);return lines.join('\n');
+}
+function renderRes(){
+ const v=$('#v-res'),[A,B]=S.names,pa=prof(S.resp[0]),la=liked(S.resp[0]);let h='';
+ if(S.mode==='solo'){
+  const k=tops(pa)[0],code=enc(A,S.resp[0]);
+  h=`<div class="res-top"><div class="wrap solo"><div class="res-txt"><p class="who">Stijltest van ${esc(A)}</p><h2>${esc(title(pa))}</h2><p>${pa[k]?STY[k].short:'Je hebt nog weinig kaarten mooi gevonden. Probeer het nog eens en wees wat minder streng.'}</p></div></div></div>
+  <div class="wrap"><section class="sec" style="border:0"><h3>Nodig je partner uit</h3><p>Stuur deze code naar je partner. Die opent WoonMatch, kiest "Ik heb een code" en swipet dezelfde kaarten. Daarna zien jullie het gezamenlijke moodboard.</p><div class="codebox"><code id="myCode">${esc(code)}</code><button class="btn" type="button" id="copyCode">Kopieer code</button></div></section>
+  ${moodboard(pa,la,'Jouw moodboard')}
+  <section class="sec"><h3>Jouw stijlverdeling</h3>${bars(pa)}</section>
+  <section class="sec"><h3>Shop jouw look</h3>${shop(pa,false)}</section>
+  ${feedback()}<div class="again"><button class="btn ghost" id="restart" type="button">Opnieuw beginnen</button></div></div>`;
+ }else{
+  const pb=prof(S.resp[1]),ps=shared(pa,pb),m=match(S.resp[0],S.resp[1],pa,pb),lb=liked(S.resp[1]);
+  const both=[],one=[],no=[];ORDER.forEach(i=>{const a=S.resp[0][i]>=1,b=S.resp[1][i]>=1;if(a&&b)both.push(i);else if(a||b)one.push(i);else no.push(i);});
+  const sk=i=>(CARDS[i].kind==='s'?10:0)+S.resp[0][i]+S.resp[1][i];both.sort((x,y)=>sk(y)-sk(x));one.sort((x,y)=>(CARDS[y].kind==='s')-(CARDS[x].kind==='s'));no.sort((x,y)=>(CARDS[y].kind==='s')-(CARDS[x].kind==='s'));
+  const bothL=both.length?both:la.concat(lb.filter(i=>!la.includes(i)));
+  const tag=i=>`<em>${esc(S.resp[0][i]>=1?A:B)}</em>`;
+  h=`<div class="res-top"><div class="wrap"><div class="ring">${ring(m.score)}<span><b>${m.score}%</b><small>stijlmatch</small></span></div><div class="res-txt"><p class="who">${esc(A)} en ${esc(B)}</p><h2>${esc(title(ps))}</h2><p>${mLabel(m.score)}. Jullie waren het bij ${m.ag} van de ${N} kaarten eens.</p>${S.demo?'<p class="sample">Voorbeelduitslag van een fictief stel.</p>':''}</div></div></div>
+  <div class="wrap"><div class="tabs" role="tablist">${[['samen','Samen'],['p0',A],['p1',B]].map(([id,l])=>`<button class="tab" role="tab" type="button" data-tab="${id}" aria-selected="${S.tab===id}">${esc(l)}</button>`).join('')}</div>
+  <div data-panel="samen" ${S.tab==='samen'?'':'hidden'}>
+   ${moodboard(ps,bothL,'Jullie gezamenlijke moodboard')}
+   <section class="sec"><h3>Zo komen jullie stijlen samen</h3><div class="tip"><p>${compromise(pa,pb,ps)}</p></div></section>
+   <section class="sec"><h3>Waar jullie staan</h3>
+    <div class="grp"><h4>Allebei mooi: ${both.length}</h4><p>Dit is jullie basis.</p>${thumbs(both)}</div>
+    <div class="grp"><h4>Eén van jullie vindt het mooi: ${one.length}</h4><p>Hier valt wat te bespreken. Het label laat zien wie het mooi vond.</p>${thumbs(one,tag)}</div>
+    <div class="grp"><h4>Allebei niks: ${no.length}</h4><p>Dit kunnen jullie overslaan.</p>${thumbs(no)}</div>
+   </section>
+   <section class="sec"><h3>Stijlverdeling</h3>${cbars(pa,pb,A,B)}</section>
+   <section class="sec"><h3>Shop de look</h3>${shop(ps,true)}</section>
+  </div>
+  <div data-panel="p0" ${S.tab==='p0'?'':'hidden'}>${moodboard(pa,la,'Moodboard van '+A)}<section class="sec"><h3>Stijlverdeling van ${esc(A)}</h3>${bars(pa)}</section></div>
+  <div data-panel="p1" ${S.tab==='p1'?'':'hidden'}>${moodboard(pb,lb,'Moodboard van '+B)}<section class="sec"><h3>Stijlverdeling van ${esc(B)}</h3>${bars(pb)}</section></div>
+  ${feedback()}<div class="again"><button class="btn ghost" id="restart" type="button">Opnieuw beginnen</button></div></div>`;
+ }
+ v.innerHTML=h;
+ v.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{S.tab=t.dataset.tab;v.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));v.querySelectorAll('[data-panel]').forEach(pn=>pn.hidden=pn.dataset.panel!==S.tab);});
+ v.querySelectorAll('.rate button').forEach(b=>b.onclick=()=>{S.rating=+b.dataset.r;v.querySelectorAll('.rate button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ v.querySelectorAll('.partner').forEach(b=>b.onclick=()=>toast('In dit prototype zijn nog geen winkels gekoppeld.'));
+ const note=$('#note');if(note)note.oninput=()=>{S.note=note.value;};
+ const cr=$('#copyRes');if(cr)cr.onclick=()=>copy(summary());
+ const cc=$('#copyCode');if(cc)cc.onclick=()=>copy($('#myCode').textContent);
+ $('#restart').onclick=goStart;
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Gekopieerd');}catch(e){const f=$('#fallback');if(f){f.hidden=false;f.value=t;f.focus();f.select();}toast('Kopiëren lukt hier niet automatisch. Selecteer de tekst en kopieer hem zelf.');}}
+
+/* ---------- voorbeeld ---------- */
+function demoResp(pref){return CARDS.map(c=>{let s=0;for(const k in c.w)s+=c.w[k]*(pref[k]||0);if(c.v==='B')s-=.3;return s>=1.65?2:s>=.6?1:0;});}
+function demo(){S=fresh();S.mode='duo';S.demo=true;S.names=['Sanne','Daan'];S.resp=[demoResp({or:2,jp:1.5,sc:1,la:.8,kl:.4,bo:.3,mc:.2,in:-.8}),demoResp({in:1.8,mc:1.3,la:1.4,jp:1.2,sc:.6,or:.8,kl:-.4,bo:-.8})];S.rating=0;show('res');renderRes();}
+
+/* ---------- events ---------- */
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('#back').onclick=()=>{$('#setup').hidden=true;$('#modeList').hidden=false;};
+$('#demo').onclick=demo;
+$('#setup').addEventListener('submit',e=>{
+ e.preventDefault();const a=clean($('#nA').value),err=$('#err');
+ if(!a){err.textContent='Vul je naam in.';return;}
+ if(S.mode==='duo'){const b=clean($('#nB').value);if(!b){err.textContent='Vul ook de naam van je partner in.';return;}if(b.toLowerCase()===a.toLowerCase()){err.textContent='Kies twee verschillende namen.';return;}S.names=[a,b];S.person=0;S.resp=[Array(N).fill(null),Array(N).fill(null)];startSwipe();}
+ else if(S.mode==='solo'){S.names=[a,''];S.person=0;S.resp=[Array(N).fill(null),Array(N).fill(null)];startSwipe();}
+ else{const d=dec($('#code').value);if(!d){err.textContent='Deze code klopt niet. Kijk of je hem helemaal hebt overgenomen, inclusief de streepjes.';return;}S.names=[d.name,a];S.resp=[d.r,Array(N).fill(null)];S.person=1;startSwipe();}
+});
+$('#bNo').onclick=()=>decide(0);$('#bYes').onclick=()=>decide(1);$('#bSup').onclick=()=>decide(2);$('#bUndo').onclick=undo;
+$('#handGo').onclick=()=>{show('swipe');renderSwipe();};
+$('#home').onclick=()=>{if(S.view==='swipe'||S.view==='hand'){if(Date.now()-homeArm<3000)goStart();else{homeArm=Date.now();toast('Tik nog een keer om te stoppen. Je antwoorden gaan dan verloren.');}}else goStart();};
+document.addEventListener('keydown',e=>{if(S.view!=='swipe'||e.target.closest('input,textarea'))return;
+ if(S.pos===NS&&!S.inter&&(e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();S.inter=true;renderSwipe();return;}
+ if(e.key==='ArrowRight'){e.preventDefault();decide(1);}else if(e.key==='ArrowLeft'){e.preventDefault();decide(0);}else if(e.key==='ArrowUp'){e.preventDefault();decide(2);}else if(e.key==='Backspace'||e.key==='z'){e.preventDefault();undo();}});
+
+/* ---------- start ---------- */
+function boot(d){
+ S=Object.assign(fresh(),d&&d.view?d:{});
+ fan($('#fan'),['jpa','boa','ina']);
+ if(S.view==='swipe'){show('swipe');renderSwipe();}
+ else if(S.view==='hand')showHand();
+ else if(S.view==='res'){show('res');renderRes();}
+ else show('start');
+}
+window.claude?.hot?.snapshot?.(()=>S);
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
