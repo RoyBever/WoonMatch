@@ -10,6 +10,8 @@ De app tekent nu elke kaart zelf. Zet je een foto in de map `img`, dan gebruikt 
 4. Kies **Add file** en daarna **Upload files**. Sleep de bestanden erin en klik onderaan op **Commit changes**.
 5. Wacht één tot twee minuten. Daarna staan de foto's in de app op https://roybever.github.io/WoonMatch/.
 
+Of stuur de originele downloads naar Claude in de chat. Die controleert ze, snijdt ze bij, geeft ze de juiste naam en zet ze op GitHub, met het origineel in de map `beeldbron` en een regel in het logboek.
+
 Je hoeft niet alle 24 beelden tegelijk te maken. Ontbreekt een foto, dan toont de app de tekening. Begin bijvoorbeeld met twee of drie beelden en kijk of het past.
 
 De foto's werken alleen in de versie op GitHub. De versie in Claude toont altijd de tekeningen.
@@ -19,8 +21,12 @@ De foto's werken alleen in de versie op GitHub. De versie in Claude toont altijd
 - Staand formaat 4:5, het liefst 1080 x 1350 pixels.
 - JPG, het liefst kleiner dan 500 KB. PNG en WebP werken ook.
 - Geen mensen, geen tekst, geen logo's en geen herkenbare merkproducten.
-- Houd per variant dezelfde opbouw aan. Bij de **a**-kaarten staat de bank links in beeld met een salontafel ervoor. Bij de **b**-kaarten staat een dressoir tegen de muur met een fauteuil links. Zo voelen de kaarten als één set.
-- Gebruik voor alle beelden dezelfde tool en, als dat kan, dezelfde stijlinstellingen.
+- De ruimte moet kloppen: een kamerkaart toont een woonkamer. Verder mag alles per foto anders zijn: opbouw, camerahoek, meubels en indeling. Wissel juist af.
+- De stijl moet in één oogopslag herkenbaar zijn.
+- De foto moet passen bij de kenmerken van de kaart (zie **Kenmerken per kaart** onderaan). De app leert daaruit wat jullie mooi vinden. Een Japandi-foto moet dus licht en rustig zijn, een industriële foto mag donker en stoer zijn.
+- De **a**- en **b**-foto van één stijl moeten duidelijk van elkaar verschillen, anders swipe je twee keer bijna hetzelfde.
+- De prompts hieronder zijn een startpunt. Je mag ze aanpassen of een heel andere woonkamer laten maken, zolang de stijl en de kenmerken kloppen.
+- Gebruik bij voorkeur dezelfde tool en hetzelfde model, zodat de kwaliteit gelijk blijft. Nu: Adobe Firefly met het model Firefly Image 3, staand (3:4), contenttype Foto, snelle modus uit.
 
 Over het label: de app zet op elke foto "Sfeerbeeld gemaakt met AI". Dat is verplicht onder de Europese AI-verordening (artikel 50) en voorkomt dat iemand denkt dat het een echte woning of een echt product is. Kijk ook in de voorwaarden van je beeldtool of je de beelden commercieel mag gebruiken.
 
@@ -128,16 +134,51 @@ En deze achter elke detailprompt (`d1` tot en met `d8`):
 
 ## Checklist
 
-| Bestand | Kaart |
-|---|---|
-| jpa.jpg, jpb.jpg | Japandi |
-| sca.jpg, scb.jpg | Scandinavisch |
-| ina.jpg, inb.jpg | Industrieel |
-| ora.jpg, orb.jpg | Organisch modern |
-| boa.jpg, bob.jpg | Boho |
-| mca.jpg, mcb.jpg | Mid-century |
-| laa.jpg, lab.jpg | Landelijk modern |
-| kla.jpg, klb.jpg | Modern klassiek |
-| d1.jpg tot en met d8.jpg | Materialen en kleuren |
+| Bestand | Kaart | Klaar |
+|---|---|---|
+| jpa.jpg, jpb.jpg | Japandi | jpa |
+| sca.jpg, scb.jpg | Scandinavisch | |
+| ina.jpg, inb.jpg | Industrieel | ina |
+| ora.jpg, orb.jpg | Organisch modern | |
+| boa.jpg, bob.jpg | Boho | boa |
+| mca.jpg, mcb.jpg | Mid-century | |
+| laa.jpg, lab.jpg | Landelijk modern | |
+| kla.jpg, klb.jpg | Modern klassiek | |
+| d1.jpg tot en met d8.jpg | Materialen en kleuren | |
+
+Welke foto waar vandaan komt, staat in `beeldbron/LOGBOEK.md`.
 
 De mengvormen in de bespreekronde blijven altijd tekeningen. Die maakt de app zelf uit twee stijlen.
+
+## Kenmerken per kaart
+
+De app beoordeelt elke kaart op vijf kenmerken. De foto moet daarbij passen. "Midden" betekent: maakt niet zoveel uit.
+
+| Kaart | Stijl | Licht of donker | Warm of koel | Rond of strak | Rustig of uitgesproken | Natuurlijk of bewerkt |
+|---|---|---|---|---|---|---|
+| jpa | Japandi | licht | midden | strak | rustig | natuurlijk |
+| jpb | Japandi | licht | midden | midden | rustig | natuurlijk |
+| sca | Scandinavisch | licht | midden | midden | rustig | natuurlijk |
+| scb | Scandinavisch | licht | midden | midden | rustig | natuurlijk |
+| ina | Industrieel | donker | midden | strak | midden | bewerkt |
+| inb | Industrieel | donker | koel | strak | midden | bewerkt |
+| ora | Organisch modern | licht | warm | rond en zacht | rustig | natuurlijk |
+| orb | Organisch modern | licht | warm | rond en zacht | rustig | natuurlijk |
+| boa | Boho | licht | warm | midden | uitgesproken | natuurlijk |
+| bob | Boho | midden | warm | midden | uitgesproken | natuurlijk |
+| mca | Mid-century | midden | warm | midden | midden | midden |
+| mcb | Mid-century | donker | midden | midden | midden | midden |
+| laa | Landelijk modern | licht | warm | strak | rustig | natuurlijk |
+| lab | Landelijk modern | licht | midden | strak | rustig | natuurlijk |
+| kla | Modern klassiek | midden | midden | midden | rustig | bewerkt |
+| klb | Modern klassiek | donker | midden | midden | midden | bewerkt |
+| d1 | Materialen | licht | midden | midden | rustig | natuurlijk |
+| d2 | Materialen | donker | midden | strak | midden | bewerkt |
+| d3 | Materialen | licht | warm | rond en zacht | rustig | natuurlijk |
+| d4 | Materialen | licht | warm | midden | uitgesproken | natuurlijk |
+| d5 | Materialen | donker | warm | midden | midden | midden |
+| d6 | Materialen | midden | midden | midden | midden | bewerkt |
+| d7 | Materialen | licht | koel | midden | rustig | midden |
+| d8 | Materialen | midden | midden | strak | rustig | natuurlijk |
+
+Deze waarden staan in `index.html` bij `ATTR` en `DATTR`. Past een foto echt anders, pas dan de waarde aan in plaats van de foto te forceren.
