@@ -22,6 +22,7 @@ Zet foto's in de map `img` met de naam van de kaart, bijvoorbeeld `jpa.jpg`. De 
 De eerste drie foto's staan erin: `jpa`, `ina` en `boa` (Adobe Firefly, Firefly Image 3). De originelen met Content Credentials en het logboek staan in [beeldbron](beeldbron/LOGBOEK.md). De andere kaarten tonen nog de tekening.
 
 ## Versies
+- **3.2**: betere uitlijning. Het startscherm staat nu gecentreerd, het logo lijnt uit met de inhoud, op de telefoon raken de knoppen de rand niet meer, en in de uitslag zijn alle blokken even breed. Productkaarten hebben hun knop altijd onderaan, en het swipescherm past op een laptopscherm.
 - **3.1**: nieuwe opmaak "zacht en speels": crèmekleurige achtergrond, zachte pasteltinten (salie, perzik, boter), ronde knoppen, een kaartenstapel en de letters Bricolage Grotesque en DM Sans. Ook beter leesbare knoppen en een donkere modus in dezelfde stijl.
 - **3.0**: stijlpaspoort om te printen, op te slaan als PDF of te delen; slimme kaartvolgorde met eerder stoppen als je smaak duidelijk is; kenmerken per kaart (licht, warm, rond, rustig, natuurlijk); bespreekronde met mengvormen van jullie stijlen; vetojoker; moodboard zelf aanpassen; duel tussen producten; echte producten bij webshops zonder gesponsord label; plek voor AI-sfeerbeelden. Codes hebben nu versie 3; oude codes werken nog.
 - **2.1**: de app staat online via GitHub Pages; de uitnodigingslink verwijst naar dat adres, zodat testers geen Claude-account nodig hebben.

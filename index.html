@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .fan .fc:nth-child(1){left:calc(50% - clamp(150px,22vw,200px)*1.25);transform:rotate(-9deg)}
 .fan .fc:nth-child(2){left:calc(50% - clamp(150px,22vw,200px)*.5);bottom:-14px;z-index:2}
 .fan .fc:nth-child(3){left:calc(50% + clamp(150px,22vw,200px)*.25);transform:rotate(8deg)}
-.modes{padding:26px 0 40px}
+.modes{padding-top:26px;padding-bottom:40px}
 .mode-list{display:grid;gap:10px;max-width:620px}
 .mode{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--card)}
 .mode:hover{border-color:var(--ink)}
@@ -349,6 +349,22 @@ h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacin
 .cta.done{background:var(--pan)}
 .dp.win{border-color:var(--sage-d);box-shadow:0 0 0 2px var(--sage-d)}
 .codebox code{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+/* v3.2 uitlijning: alles op één lijn */
+.top{padding-inline:max(16px,4vw,calc((100% - 1040px)/2 + max(16px,4vw)))}
+.hero .wrap{justify-items:center;text-align:center}
+.hero .fan{width:100%}
+.mode-list,.setup,.after{width:100%;max-width:620px;margin-inline:auto}
+.after{text-align:center}
+.hand{justify-items:center;text-align:center}
+.tip,.bars,.axes,.dg,.fb,.invite{max-width:none}
+.hero h1,.hero .lead{text-wrap:balance}
+.prod,.dp{display:flex;flex-direction:column}
+.prod>:last-child,.dp>:last-child{margin-top:auto}
+.dp .pimg{aspect-ratio:12/5}
+.shop{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:720px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw{--dw:min(92vw,400px,calc((100svh - 350px)*.8))}
+.sw .hint{max-width:min(100%,540px)}
 </style>
 </head>
 <body>
